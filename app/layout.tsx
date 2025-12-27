@@ -7,8 +7,8 @@ const geistSans = Geist({ subsets: ["latin"] })
 const geistMono = Geist_Mono({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "v0 App",
-  description: "Created with v0",
+  title: "Portfolio",
+  description: "Created by Aakash Savant",
   generator: "v0.dev",
 }
 
