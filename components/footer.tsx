@@ -20,10 +20,10 @@ export default function Footer() {
             </p>
 
             <div className="flex space-x-4">
-              <a href="#" className="p-3 bg-gray-800 rounded-full hover:bg-blue-600 transition-colors">
+              <a href="https://github.com/dsaakash" className="p-3 bg-gray-800 rounded-full hover:bg-blue-600 transition-colors">
                 <Github className="w-5 h-5" />
               </a>
-              <a href="#" className="p-3 bg-gray-800 rounded-full hover:bg-blue-600 transition-colors">
+              <a href="https://www.linkedin.com/in/aakashsavant/" className="p-3 bg-gray-800 rounded-full hover:bg-blue-600 transition-colors">
                 <Linkedin className="w-5 h-5" />
               </a>
               <a href="#" className="p-3 bg-gray-800 rounded-full hover:bg-blue-600 transition-colors">
