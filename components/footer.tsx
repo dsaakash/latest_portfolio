@@ -65,15 +65,15 @@ export default function Footer() {
             <div className="space-y-4 text-gray-300">
               <div className="flex items-center space-x-3">
                 <Mail className="w-5 h-5 text-blue-400" />
-                <span>aakash@example.com</span>
+                <span>savantaakash322@gmail.com</span>
               </div>
               <div className="flex items-center space-x-3">
                 <Phone className="w-5 h-5 text-blue-400" />
-                <span>+91 98765 43210</span>
+                <span>+91 9353083597</span>
               </div>
               <div className="flex items-center space-x-3">
                 <MapPin className="w-5 h-5 text-blue-400" />
-                <span>Mumbai, India</span>
+                <span>Karnataka, India</span>
               </div>
             </div>
 
