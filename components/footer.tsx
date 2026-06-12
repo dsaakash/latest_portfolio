@@ -79,9 +79,9 @@ export default function Footer({ onBookClick }: FooterProps) {
                 <h4 className="footer-col-title">Connect</h4>
                 <ul className="footer-links-list">
                   <li>
-                    <a href="mailto:hello@aakashsavant.com" className="footer-link-item">
+                    <a href="mailto:savantaakash322@gmail.com" className="footer-link-item">
                       <Mail size={14} style={{ color: "var(--color-accent-cyan)" }} />
-                      hello@aakashsavant.com
+                      savantaakash322@gmail.com
                     </a>
                   </li>
                   <li>
