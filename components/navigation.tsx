@@ -1,88 +1,129 @@
 "use client"
 
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Menu, X, Phone } from "lucide-react"
-import CalendarModal from "./calendar-modal"
+import { useState, useEffect } from "react"
+import { Menu, X } from "lucide-react"
 
-export default function Navigation() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [isCalendarOpen, setIsCalendarOpen] = useState(false)
+interface NavigationProps {
+  onBookClick: () => void
+}
 
-  const navItems = ["About", "Services", "Projects", "Proof", "Contact"]
+export default function Navigation({ onBookClick }: NavigationProps) {
+  const [isScrolled, setIsScrolled] = useState(false)
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 40) {
+        setIsScrolled(true)
+      } else {
+        setIsScrolled(false)
+      }
+    }
+
+    window.addEventListener("scroll", handleScroll)
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [])
 
   return (
-    <nav className="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm border-b border-gray-100 z-40">
-      <div className="container mx-auto px-4 sm:px-6">
-        <div className="flex items-center justify-between h-14 sm:h-16">
-          {/* Logo */}
-          <div className="flex items-center space-x-2 sm:space-x-3">
-            <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gray-900 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-xs sm:text-sm">AS</span>
-            </div>
-            <span className="font-bold text-lg sm:text-xl text-gray-900 truncate">Aakash Savant</span>
-          </div>
+    <>
+      {/* Sticky Navigation Header */}
+      <header className={`header ${isScrolled ? "header-scrolled" : ""}`} role="banner">
+        <div className="container header-container">
+          <a href="#" className="logo" aria-label="Aakash Savant Home">
+            Aakash Savant
+            <span className="logo-dot" aria-hidden="true"></span>
+          </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
-            {navItems.map((item) => (
-              <a
-                key={item}
-                href={`#${item.toLowerCase()}`}
-                className="text-gray-600 hover:text-gray-900 transition-colors font-medium text-sm lg:text-base"
-              >
-                {item}
-              </a>
-            ))}
-          </div>
+          <nav className="nav-menu" role="navigation" aria-label="Main Navigation">
+            <a href="#poster" className="nav-link">Workflow</a>
+            <a href="#about" className="nav-link">About</a>
+            <a href="#portfolio" className="nav-link">Work</a>
+            <a href="#roadmap" className="nav-link">AI Planner</a>
+            <a href="#testimonials" className="nav-link">Testimonials</a>
+          </nav>
 
-          {/* CTA Button */}
-          <div className="hidden md:block">
-            <Button
-              className="bg-green-500 hover:bg-green-600 text-white px-4 lg:px-6 py-2 rounded-lg font-semibold text-sm lg:text-base"
-              onClick={() => setIsCalendarOpen(true)}
+          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+            <button
+              onClick={onBookClick}
+              className="btn btn-primary btn-book-trigger"
+              style={{ padding: "10px 20px", fontSize: "0.85rem" }}
             >
-              <Phone className="w-3 h-3 lg:w-4 lg:h-4 mr-2" />
-              Book a call
-            </Button>
+              Book a Call
+            </button>
+            <button
+              onClick={() => setIsMobileMenuOpen(true)}
+              className="mobile-nav-toggle"
+              aria-label="Toggle Navigation Menu"
+            >
+              <Menu size={24} />
+            </button>
           </div>
-
-          {/* Mobile Menu Button */}
-          <button className="md:hidden p-2" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-            {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
         </div>
+      </header>
 
-        {/* Mobile Menu */}
-        {isMenuOpen && (
-          <div className="md:hidden py-4 border-t border-gray-100">
-            <div className="flex flex-col space-y-4">
-              {navItems.map((item) => (
-                <a
-                  key={item}
-                  href={`#${item.toLowerCase()}`}
-                  className="text-gray-600 hover:text-gray-900 transition-colors font-medium"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {item}
-                </a>
-              ))}
-              <Button
-                className="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg font-semibold w-full"
-                onClick={() => {
-                  setIsCalendarOpen(true)
-                  setIsMenuOpen(false)
-                }}
-              >
-                <Phone className="w-4 h-4 mr-2" />
-                Book a call
-              </Button>
-            </div>
+      {/* Mobile Navigation Drawer */}
+      <div
+        className={`drawer-overlay ${isMobileMenuOpen ? "open" : ""}`}
+        style={{ zIndex: 900 }}
+        onClick={() => setIsMobileMenuOpen(false)}
+      >
+        <div className="drawer" style={{ maxWidth: "300px" }} onClick={(e) => e.stopPropagation()}>
+          <div className="drawer-header">
+            <span className="drawer-title">Menu</span>
+            <button
+              className="drawer-close"
+              onClick={() => setIsMobileMenuOpen(false)}
+              aria-label="Close menu"
+            >
+              <X size={20} />
+            </button>
           </div>
-        )}
+          <div className="drawer-content" style={{ padding: "24px" }}>
+            <nav style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+              <a
+                href="#poster"
+                className="mobile-nav-link"
+                style={{ fontSize: "1.15rem", fontWeight: 600, color: "#FFFFFF" }}
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Workflow
+              </a>
+              <a
+                href="#about"
+                className="mobile-nav-link"
+                style={{ fontSize: "1.15rem", fontWeight: 600, color: "#FFFFFF" }}
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                About
+              </a>
+              <a
+                href="#portfolio"
+                className="mobile-nav-link"
+                style={{ fontSize: "1.15rem", fontWeight: 600, color: "#FFFFFF" }}
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Work
+              </a>
+              <a
+                href="#roadmap"
+                className="mobile-nav-link"
+                style={{ fontSize: "1.15rem", fontWeight: 600, color: "#FFFFFF" }}
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                AI Planner
+              </a>
+              <a
+                href="#testimonials"
+                className="mobile-nav-link"
+                style={{ fontSize: "1.15rem", fontWeight: 600, color: "#FFFFFF" }}
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Testimonials
+              </a>
+            </nav>
+          </div>
+        </div>
       </div>
-
-      <CalendarModal isOpen={isCalendarOpen} onClose={() => setIsCalendarOpen(false)} />
-    </nav>
+    </>
   )
 }

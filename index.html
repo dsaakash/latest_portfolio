@@ -1,0 +1,3945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aakash Savant | AI Architect & Technical Partner for Founders</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="I help startup founders and SaaS teams build scalable AI products, automation workflows, and high-performance Python backends from idea to production.">
+    <meta name="keywords" content="AI Architect, Technical Partner, SaaS Consultant, Python Engineer, FastAPI, Django, React, AI Product Development">
+    <meta name="author" content="Aakash Savant">
+    <meta property="og:title" content="Aakash Savant | AI Architect & Technical Partner for Founders">
+    <meta property="og:description" content="Build AI-Powered Products That Scale. From MVP to Enterprise-grade Architecture.">
+    <meta property="og:image" content="aakash.png">
+    <meta property="og:type" content="website">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Reset & Variable Tokens */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            background-color: #030508;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #030508;
+            color: #E2E8F0;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        :root {
+            --color-bg: #030508;
+            --color-card-bg: #080B11;
+            --color-border: rgba(255, 255, 255, 0.08);
+            --color-accent-green: #00FF9D;
+            --color-accent-cyan: #00D2FF;
+            --color-accent-yellow: #FFA800;
+            --color-text-white: #FFFFFF;
+            --color-text-muted: #94A3B8;
+            
+            --font-heading: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+            
+            --radius-card: 16px;
+            --radius-badge: 100px;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        button, input, textarea, select {
+            font-family: inherit;
+            font-size: inherit;
+            color: inherit;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        /* Modern Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030508;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Mouse Tracking Ambient Light */
+        .cursor-light {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 255, 157, 0.04) 0%, rgba(0, 210, 255, 0.02) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: screen;
+            transition: opacity 0.5s ease;
+        }
+        
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+            background-size: 56px 56px;
+            background-position: center top;
+            mask-image: radial-gradient(ellipse at 50% 50%, black 40%, transparent 90%);
+            -webkit-mask-image: radial-gradient(ellipse at 50% 50%, black 40%, transparent 90%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Container & Grid Setup */
+        .container {
+            max-width: 1100px;
+            margin-inline: auto;
+            padding-inline: 24px;
+            position: relative;
+            z-index: 5;
+        }
+        
+        .section-header {
+            max-width: 680px;
+            margin-bottom: 48px;
+            margin-inline: auto;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 1.8rem + 2.5vw, 3rem);
+            font-weight: 800;
+            line-height: 1.15;
+            color: var(--color-text-white);
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        .section-title span {
+            background: linear-gradient(135deg, var(--color-accent-cyan) 0%, var(--color-accent-green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--color-text-muted);
+            line-height: 1.6;
+        }
+
+        /* Buttons & Actions */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+        
+        .btn-primary {
+            background-color: var(--color-accent-green);
+            color: #030508;
+            box-shadow: 0 4px 20px rgba(0, 255, 157, 0.2);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 255, 157, 0.35);
+        }
+        
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.03);
+            color: var(--color-text-white);
+            border-color: var(--color-border);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .btn-accent {
+            background: var(--color-text-white);
+            color: #030508;
+            font-weight: 700;
+        }
+        
+        .btn-accent:hover {
+            background-color: #F3F4F6;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.15);
+        }
+
+        /* Navigation Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid transparent;
+        }
+        
+        .header-scrolled {
+            background-color: rgba(3, 5, 8, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--color-border);
+            padding-block: 8px;
+        }
+        
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-block: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .header-scrolled .header-container {
+            padding-block: 10px;
+        }
+        
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--color-text-white);
+            letter-spacing: -0.03em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logo-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--color-accent-green);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--color-accent-green);
+            position: relative;
+        }
+        
+        .logo-dot::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            border-radius: 50%;
+            border: 2px solid var(--color-accent-green);
+            animation: pulse-ring 2s infinite ease-out;
+        }
+        
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+        
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+        
+        .nav-link {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--color-text-muted);
+            transition: all 0.2s ease;
+            position: relative;
+            padding-block: 6px;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--color-text-white);
+        }
+        
+        .mobile-nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            color: var(--color-text-white);
+        }
+
+        /* Poster Visual Layout (Aesthetic matching user image) */
+        .poster-wrapper {
+            padding-top: 130px;
+            padding-bottom: 60px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .poster-card {
+            background-color: #070A0F;
+            border: 1px solid var(--color-border);
+            border-radius: 24px;
+            padding: 64px 56px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), 0 0 50px rgba(0, 255, 157, 0.02);
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        /* Pill Badge */
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: 100px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(0, 255, 157, 0.3);
+            color: var(--color-accent-green);
+            background: rgba(0, 255, 157, 0.04);
+            box-shadow: 0 0 15px rgba(0, 255, 157, 0.08);
+        }
+
+        .pill-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: currentColor;
+            box-shadow: 0 0 8px currentColor;
+        }
+
+        /* Main Poster Title */
+        .poster-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.3rem, 4.2vw, 4.2rem);
+            font-weight: 900;
+            line-height: 1.05;
+            color: var(--color-text-white);
+            letter-spacing: -0.04em;
+            margin-bottom: 24px;
+        }
+
+        .text-green-glow {
+            color: var(--color-accent-green);
+            text-shadow: 0 0 20px rgba(0, 255, 157, 0.25);
+        }
+
+        .poster-subtitle {
+            font-size: clamp(1rem, 1.2vw, 1.2rem);
+            color: var(--color-text-muted);
+            margin-bottom: 48px;
+            line-height: 1.6;
+            max-width: 780px;
+        }
+
+        .poster-subtitle strong {
+            color: var(--color-text-white);
+            font-weight: 600;
+        }
+
+        /* Code comment workflow titles */
+        .code-comment {
+            font-family: var(--font-mono);
+            color: var(--color-accent-green);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        /* Poster Step Cards (4 Columns) */
+        .steps-card {
+            background-color: #0C1019;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 14px;
+            padding: 32px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px;
+            margin-bottom: 32px;
+        }
+
+        .step-col {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: relative;
+        }
+
+        .step-col:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: -14px;
+            top: 10%;
+            height: 80%;
+            width: 1px;
+            background-color: rgba(255, 255, 255, 0.06);
+        }
+
+        .step-num {
+            font-family: var(--font-mono);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-accent-green);
+        }
+
+        .step-title {
+            font-family: var(--font-heading);
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--color-text-white);
+            letter-spacing: 0.02em;
+        }
+
+        .step-desc {
+            font-size: 0.82rem;
+            color: var(--color-text-muted);
+            line-height: 1.45;
+        }
+
+        /* Side by Side Glow Cards */
+        .glow-cards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .glow-card {
+            background-color: #0C1019;
+            border-radius: 14px;
+            padding: 36px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .card-cyan {
+            border: 1px solid var(--color-accent-cyan);
+            box-shadow: 0 0 25px rgba(0, 210, 255, 0.1);
+        }
+
+        .card-yellow {
+            border: 1px solid var(--color-accent-yellow);
+            box-shadow: 0 0 25px rgba(255, 168, 0, 0.1);
+        }
+
+        .card-glow-title {
+            font-family: var(--font-heading);
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+        }
+
+        .text-cyan {
+            color: var(--color-accent-cyan);
+        }
+
+        .text-yellow {
+            color: var(--color-accent-yellow);
+        }
+
+        .bullets-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            list-style: none;
+        }
+
+        .bullets-list li {
+            font-size: 0.92rem;
+            color: #D1D5DB;
+            line-height: 1.5;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .bullets-list li strong {
+            color: var(--color-text-white);
+            font-weight: 600;
+        }
+
+        .bullet-cyan {
+            color: var(--color-accent-cyan);
+            font-weight: bold;
+        }
+
+        .bullet-yellow {
+            color: var(--color-accent-yellow);
+            font-weight: bold;
+        }
+
+        /* Green Philosophy Banner */
+        .green-banner {
+            border: 1px solid var(--color-accent-green);
+            background: rgba(0, 255, 157, 0.02);
+            border-radius: 12px;
+            padding: 22px;
+            text-align: center;
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            color: var(--color-text-white);
+            margin-bottom: 36px;
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.05);
+        }
+
+        .green-glow-text {
+            color: var(--color-accent-green);
+            text-shadow: 0 0 10px rgba(0, 255, 157, 0.25);
+        }
+
+        /* Timeline Roadmap section */
+        .roadmap-title {
+            font-family: var(--font-heading);
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--color-text-white);
+            margin-bottom: 20px;
+            letter-spacing: -0.01em;
+        }
+
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .day-card {
+            background-color: #0C1019;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .day-badge {
+            align-self: flex-start;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--color-accent-green);
+            background-color: rgba(0, 255, 157, 0.05);
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px solid rgba(0, 255, 157, 0.15);
+        }
+
+        .day-text {
+            font-size: 0.82rem;
+            color: #E2E8F0;
+            line-height: 1.4;
+            font-weight: 500;
+        }
+
+        /* Poster Footer */
+        .poster-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 24px;
+            margin-top: 16px;
+            gap: 24px;
+        }
+
+        .footer-quote {
+            font-family: var(--font-heading);
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--color-text-white);
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+
+        .quote-orange {
+            color: var(--color-accent-yellow);
+        }
+
+        .footer-brand {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            color: var(--color-text-muted);
+            white-space: nowrap;
+        }
+
+        /* Section Layouts (For content below the poster card) */
+        .section {
+            padding-block: 80px;
+            position: relative;
+        }
+
+        .section-dark {
+            background-color: #030508;
+            border-top: 1px solid var(--color-border);
+        }
+
+        /* About & Partner Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .about-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .image-frame {
+            position: relative;
+            border-radius: 24px;
+            padding: 12px;
+            background: #0A0F1D;
+            border: 1px solid var(--color-border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 210, 255, 0.05);
+            max-width: 380px;
+            width: 100%;
+        }
+
+        .image-frame img {
+            border-radius: 16px;
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            background-color: #030508;
+        }
+
+        .about-body {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .about-body p {
+            font-size: 1.05rem;
+            color: var(--color-text-muted);
+            line-height: 1.7;
+        }
+
+        .about-body strong {
+            color: var(--color-text-white);
+            font-weight: 600;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 16px;
+        }
+
+        .stat-card {
+            background-color: #0C1019;
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .stat-card:hover {
+            border-color: rgba(0, 255, 157, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .stat-value {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--color-text-white);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            font-weight: 500;
+        }
+
+        /* Case Studies Grid (Cyan highlights) */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .portfolio-card {
+            background-color: #0C1019;
+            border: 1px solid var(--color-border);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--color-accent-cyan);
+            box-shadow: 0 0 30px rgba(0, 210, 255, 0.1);
+        }
+
+        .portfolio-visual {
+            height: 180px;
+            background: linear-gradient(135deg, #0f172a 0%, #030508 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .portfolio-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+        }
+
+        .pattern-1 {
+            background-image: radial-gradient(circle at 20% 30%, var(--color-accent-cyan) 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+
+        .pattern-2 {
+            background-image: linear-gradient(45deg, var(--color-accent-cyan) 25%, transparent 25%);
+            background-size: 20px 20px;
+        }
+
+        .pattern-3 {
+            background-image: repeating-linear-gradient(0deg, var(--color-accent-cyan), var(--color-accent-cyan) 1px, transparent 1px, transparent 10px);
+            background-size: 10px 10px;
+        }
+
+        .portfolio-tag {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: rgba(3, 5, 8, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 4px 10px;
+            border-radius: 100px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-accent-cyan);
+        }
+
+        .portfolio-icon {
+            font-size: 2.5rem;
+            z-index: 2;
+        }
+
+        .portfolio-details {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex-grow: 1;
+        }
+
+        .portfolio-title {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-text-white);
+        }
+
+        .portfolio-desc {
+            font-size: 0.88rem;
+            color: var(--color-text-muted);
+            line-height: 1.5;
+        }
+
+        .portfolio-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .meta-tag {
+            font-size: 0.72rem;
+            font-weight: 600;
+            background-color: rgba(255, 255, 255, 0.04);
+            color: #94A3B8;
+            padding: 3px 8px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .outcome-banner {
+            background: linear-gradient(135deg, rgba(0, 210, 255, 0.03) 0%, rgba(0, 255, 157, 0.03) 100%);
+            border: 1px dashed rgba(0, 210, 255, 0.2);
+            border-radius: 16px;
+            padding: 24px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .outcome-content {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .outcome-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(0, 210, 255, 0.1);
+            color: var(--color-accent-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .outcome-text {
+            font-family: var(--font-heading);
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--color-text-white);
+        }
+
+        /* Feasibility & Roadmap Planner Widget Card */
+        .generator-card {
+            background-color: #0A0F1D;
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .generator-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .widget-title {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--color-text-white);
+            letter-spacing: -0.01em;
+        }
+
+        .widget-desc {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            margin-top: 4px;
+            line-height: 1.45;
+        }
+
+        .widget-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .widget-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #94A3B8;
+        }
+
+        .widget-select {
+            padding: 12px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background-color: rgba(3, 5, 8, 0.6);
+            color: var(--color-text-white);
+            border-radius: 8px;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .widget-select:focus {
+            border-color: var(--color-accent-green);
+        }
+
+        .widget-select option {
+            background-color: #0A0F1D;
+            color: var(--color-text-white);
+        }
+
+        .generator-output {
+            background-color: #070A10;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 14px;
+            padding: 32px;
+            min-height: 380px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .output-placeholder {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            color: var(--color-text-muted);
+        }
+
+        .output-placeholder-icon {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+
+        .output-content {
+            display: none;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .output-header-block {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 14px;
+            margin-bottom: 6px;
+        }
+
+        .output-stack-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--color-accent-green);
+            letter-spacing: 0.05em;
+        }
+
+        .output-stack-title {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--color-text-white);
+            margin-top: 4px;
+        }
+
+        .roadmap-step {
+            display: flex;
+            gap: 12px;
+        }
+
+        .roadmap-step-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: rgba(0, 255, 157, 0.08);
+            color: var(--color-accent-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            font-family: var(--font-mono);
+        }
+
+        .roadmap-step-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .roadmap-step-title {
+            font-weight: 700;
+            color: var(--color-text-white);
+            font-size: 0.88rem;
+        }
+
+        .roadmap-step-desc {
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+            line-height: 1.4;
+        }
+
+        /* Testimonials Card layout (Yellow highlights) */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .testimonial-card {
+            background-color: #0C1019;
+            border: 1px solid var(--color-border);
+            border-radius: 16px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--color-accent-yellow);
+            box-shadow: 0 0 30px rgba(255, 168, 0, 0.08);
+        }
+
+        .testimonial-stars {
+            display: flex;
+            gap: 2px;
+            color: var(--color-accent-yellow);
+        }
+
+        .testimonial-quote {
+            font-size: 0.95rem;
+            color: #E2E8F0;
+            font-style: italic;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        .testimonial-client {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: auto;
+        }
+
+        .client-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-accent-cyan), var(--color-accent-yellow));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #030508;
+            font-weight: 700;
+            font-size: 0.88rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .client-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .client-name {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--color-text-white);
+        }
+
+        .client-role {
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+            font-weight: 500;
+        }
+
+        /* Call To Action Panel */
+        .cta-panel {
+            background-color: #0A0F1D;
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            border-radius: 24px;
+            padding: 64px 40px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 0 40px rgba(0, 255, 157, 0.05);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-headline {
+            font-family: var(--font-heading);
+            font-size: clamp(1.8rem, 2.5vw, 2.8rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: var(--color-text-white);
+            letter-spacing: -0.02em;
+        }
+
+        .cta-subheadline {
+            font-size: 1.05rem;
+            color: var(--color-text-muted);
+            max-width: 600px;
+            margin: 0 auto 32px;
+            line-height: 1.6;
+        }
+
+        .cta-actions {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        /* Site Footer */
+        .site-footer {
+            background-color: #020305;
+            border-top: 1px solid var(--color-border);
+            padding-block: 48px 32px;
+            color: var(--color-text-muted);
+            font-size: 0.88rem;
+        }
+
+        .footer-grid-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 48px;
+            margin-bottom: 40px;
+        }
+
+        .footer-desc {
+            margin-top: 12px;
+            line-height: 1.6;
+            max-width: 480px;
+        }
+
+        .footer-links-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 32px;
+        }
+
+        .footer-col-title {
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--color-text-white);
+            margin-bottom: 16px;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            list-style: none;
+        }
+
+        .footer-link-item {
+            color: var(--color-text-muted);
+            transition: color 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-link-item:hover {
+            color: var(--color-text-white);
+        }
+
+        .footer-bottom-row {
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+
+        /* Slide-out Booking Drawer */
+        .drawer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(3, 5, 8, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+        
+        .drawer-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            max-width: 540px;
+            height: 100%;
+            background-color: #080B11;
+            border-left: 1px solid var(--color-border);
+            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+            z-index: 1001;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            color: var(--color-text-white);
+        }
+        
+        .drawer-overlay.open .drawer {
+            transform: translateX(0);
+        }
+        
+        .drawer-header {
+            padding: 20px 28px;
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .drawer-title {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+        
+        .drawer-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--color-text-muted);
+            padding: 6px;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .drawer-close:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--color-text-white);
+        }
+        
+        .drawer-content {
+            padding: 28px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+        
+        .step-container {
+            display: none;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .step-container.active {
+            display: flex;
+            animation: fade-slide-in 0.4s ease forwards;
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 2px;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-accent-cyan), var(--color-accent-green));
+            width: 33.33%;
+            transition: width 0.3s ease;
+        }
+        
+        .option-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        
+        .option-card {
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 18px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            background-color: rgba(255, 255, 255, 0.01);
+        }
+        
+        .option-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+        
+        .option-card.selected {
+            border-color: var(--color-accent-cyan);
+            background-color: rgba(0, 210, 255, 0.05);
+        }
+
+        @media (min-width: 769px) {
+            .option-card:last-child:nth-child(odd) {
+                grid-column: span 2;
+            }
+        }
+        
+        .option-icon {
+            font-size: 1.3rem;
+            margin-bottom: 2px;
+        }
+        
+        .option-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        
+        .option-desc {
+            font-size: 0.78rem;
+            color: var(--color-text-muted);
+            line-height: 1.35;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        
+        .form-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .form-input, .form-textarea {
+            padding: 10px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            outline: none;
+            transition: all 0.2s ease;
+            background-color: rgba(0, 0, 0, 0.2);
+            color: var(--color-text-white);
+        }
+        
+        .form-input:focus, .form-textarea:focus {
+            border-color: var(--color-accent-cyan);
+            background-color: rgba(0, 0, 0, 0.3);
+        }
+        
+        .calendar-mock {
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 16px;
+            background-color: rgba(0, 0, 0, 0.15);
+        }
+        
+        .calendar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--color-text-muted);
+            margin-bottom: 6px;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+        }
+        
+        .calendar-date {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            background-color: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.2s ease;
+            color: var(--color-text-white);
+        }
+        
+        .calendar-date:hover:not(.disabled) {
+            background-color: rgba(0, 210, 255, 0.1);
+            color: var(--color-accent-cyan);
+            border-color: var(--color-accent-cyan);
+        }
+        
+        .calendar-date.disabled {
+            background-color: transparent;
+            color: #4B5563;
+            cursor: not-allowed;
+            border-color: transparent;
+        }
+        
+        .calendar-date.selected {
+            background: var(--color-accent-cyan);
+            color: #030508;
+            border-color: var(--color-accent-cyan);
+            box-shadow: 0 0 10px rgba(0, 210, 255, 0.3);
+        }
+        
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 16px;
+        }
+        
+        .time-slot {
+            padding: 8px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            background-color: rgba(255, 255, 255, 0.01);
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--color-text-white);
+        }
+        
+        .time-slot:hover:not(.disabled) {
+            border-color: var(--color-accent-cyan);
+            background-color: rgba(0, 210, 255, 0.08);
+        }
+        
+        .time-slot.selected {
+            background: var(--color-accent-cyan);
+            color: #030508;
+            border-color: var(--color-accent-cyan);
+        }
+
+        .drawer-footer {
+            padding: 20px 28px;
+            border-top: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: rgba(0, 0, 0, 0.15);
+        }
+        
+        .success-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding-block: 30px;
+            gap: 14px;
+        }
+        
+        .success-container.active {
+            display: flex;
+            animation: scale-up 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        
+        .success-icon {
+            width: 72px;
+            height: 72px;
+            background-color: rgba(16, 185, 129, 0.1);
+            color: #34D399;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        /* Animations */
+        @keyframes fade-slide-in {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes scale-up {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .fade-in-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Layouts */
+        @media (max-width: 1024px) {
+            .steps-card {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+            .step-col:nth-child(2n)::after {
+                display: none;
+            }
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            .mobile-nav-toggle {
+                display: block;
+            }
+            .poster-card {
+                padding: 40px 24px;
+            }
+            .steps-card {
+                grid-template-columns: 1fr;
+                padding: 24px;
+            }
+            .step-col::after {
+                display: none !important;
+            }
+            .glow-cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .roadmap-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            .day-card:last-child {
+                grid-column: span 2;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            .outcome-banner {
+                flex-direction: column;
+                text-align: center;
+                padding: 24px;
+            }
+            .outcome-content {
+                flex-direction: column;
+            }
+            .generator-card {
+                grid-template-columns: 1fr;
+                gap: 32px;
+                padding: 24px;
+            }
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            .cta-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+            .cta-actions .btn {
+                width: 100%;
+            }
+            .footer-grid-layout {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .footer-links-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .footer-bottom-row {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+            .option-grid {
+                grid-template-columns: 1fr;
+            }
+            .poster-footer {
+                flex-direction: column;
+                text-align: center;
+                gap: 16px;
+            }
+        }
+
+        /* ==========================================================================
+           Cinematic Hero Section Styles
+           ========================================================================== */
+        .hero-scroll-container {
+            position: relative;
+            height: 450vh; /* Scroll space for animation phases */
+            background-color: #030508;
+            margin-bottom: 0;
+            z-index: 10;
+        }
+
+        .hero-sticky-wrapper {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-content-overlay {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            height: 100%;
+            pointer-events: none; /* Let scroll events pass through to canvas container */
+        }
+
+        .hero-text-container {
+            max-width: 820px;
+            transform: translateY(0);
+            opacity: 1;
+            will-change: transform, opacity;
+            pointer-events: auto; /* Re-enable clicks for CTA button */
+        }
+
+        .hero-subheading {
+            font-family: var(--font-body);
+            font-size: clamp(0.75rem, 1vw, 0.9rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            background: linear-gradient(135deg, var(--color-accent-cyan) 0%, var(--color-accent-green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            display: inline-block;
+            text-shadow: 0 0 30px rgba(0, 255, 157, 0.15);
+        }
+
+        .hero-heading {
+            font-family: var(--font-heading);
+            font-size: clamp(2.2rem, 5.5vw, 4.2rem);
+            font-weight: 900;
+            line-height: 1.1;
+            color: var(--color-text-white);
+            letter-spacing: -0.04em;
+            margin-bottom: 24px;
+        }
+
+        .hero-supporting-text {
+            font-family: var(--font-body);
+            font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+            color: var(--color-text-muted);
+            line-height: 1.6;
+            max-width: 620px;
+            margin: 0 auto 36px;
+        }
+
+        .hero-cta-wrapper {
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Mouse Scroll Indicator */
+        .scroll-indicator-mouse {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            opacity: 1;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            pointer-events: none;
+        }
+
+        .mouse-wheel {
+            display: block;
+            width: 24px;
+            height: 38px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .mouse-wheel::after {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 6px;
+            background-color: var(--color-accent-green);
+            border-radius: 2px;
+            position: absolute;
+            left: 50%;
+            top: 6px;
+            transform: translateX(-50%);
+            animation: scroll-wheel-dot 2s infinite ease-in-out;
+        }
+
+        @keyframes scroll-wheel-dot {
+            0% { transform: translate(-50%, 0); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translate(-50%, 10px); opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-scroll-container {
+                height: 250vh; /* Shorter scroll height on mobile for snappier feedback */
+            }
+            .hero-heading {
+                font-size: 2.2rem;
+            }
+            .hero-supporting-text {
+                font-size: 0.95rem;
+                margin-bottom: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mouse Tracking Aura -->
+    <div class="cursor-light" id="cursor-glow" aria-hidden="true"></div>
+
+    <!-- Sticky Navigation Header -->
+    <header class="header" id="header" role="banner">
+        <div class="container header-container">
+            <a href="#" class="logo" aria-label="Aakash Savant Home">
+                Aakash Savant
+                <span class="logo-dot" aria-hidden="true"></span>
+            </a>
+            
+            <nav class="nav-menu" role="navigation" aria-label="Main Navigation">
+                <a href="#poster" class="nav-link">Workflow</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#portfolio" class="nav-link">Work</a>
+                <a href="#roadmap" class="nav-link">AI Planner</a>
+                <a href="#testimonials" class="nav-link">Testimonials</a>
+            </nav>
+            
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <button class="btn btn-primary btn-book-trigger" style="padding: 10px 20px; font-size: 0.85rem;">Book a Call</button>
+                <button class="mobile-nav-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="drawer-overlay" id="mobile-nav-drawer" style="z-index: 900;">
+        <div class="drawer" style="max-width: 300px;">
+            <div class="drawer-header">
+                <span class="drawer-title">Menu</span>
+                <button class="drawer-close" id="mobile-drawer-close" aria-label="Close menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="drawer-content" style="padding: 24px;">
+                <nav style="display: flex; flex-direction: column; gap: 24px;">
+                    <a href="#poster" class="mobile-nav-link" style="font-size: 1.15rem; font-weight: 600; color: #FFFFFF;">Workflow</a>
+                    <a href="#about" class="mobile-nav-link" style="font-size: 1.15rem; font-weight: 600; color: #FFFFFF;">About</a>
+                    <a href="#portfolio" class="mobile-nav-link" style="font-size: 1.15rem; font-weight: 600; color: #FFFFFF;">Work</a>
+                    <a href="#roadmap" class="mobile-nav-link" style="font-size: 1.15rem; font-weight: 600; color: #FFFFFF;">AI Planner</a>
+                    <a href="#testimonials" class="mobile-nav-link" style="font-size: 1.15rem; font-weight: 600; color: #FFFFFF;">Testimonials</a>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main role="main">
+        
+        <!-- Cinematic Hero Section -->
+        <section class="hero-scroll-container" id="hero-section">
+            <div class="hero-sticky-wrapper">
+                <canvas id="hero-canvas" class="hero-canvas"></canvas>
+                <div class="hero-content-overlay">
+                    <div class="hero-text-container" id="hero-text-content">
+                        <span class="hero-subheading">AI Architecture &bull; SaaS Engineering &bull; Cloud Infrastructure</span>
+                        <h1 class="hero-heading">From Startup Idea<br>To Production AI System</h1>
+                        <p class="hero-supporting-text">I help founders design, build, and scale AI-powered products using FastAPI, LangGraph, React, and cloud-native architectures.</p>
+                        <div class="hero-cta-wrapper">
+                            <button class="btn btn-primary btn-book-trigger">Book Architecture Call</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Scroll indicator mouse -->
+                <div class="scroll-indicator-mouse" id="hero-scroll-indicator">
+                    <div class="mouse-wheel"></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Main Infographic Poster Section -->
+        <section class="poster-wrapper" id="poster">
+            <div class="grid-overlay"></div>
+            <div class="container">
+                <div class="poster-card">
+                    <!-- Pill Tag -->
+                    <span class="pill-badge">
+                        <span class="pill-dot"></span>
+                        SENIOR AI SOLUTIONS ARCHITECT
+                    </span>
+
+                    <!-- Headline -->
+                    <h1 class="poster-title">
+                        BUILDING HIGH-PERFORMANCE <span class="text-green-glow">AI & SAAS PRODUCTS.</span>
+                    </h1>
+
+                    <!-- Subtitle -->
+                    <p class="poster-subtitle">
+                        I partner with founders and product teams to design, engineer, and scale custom AI integrations, robust API backends, and full-stack SaaS platforms.
+                    </p>
+
+                    <!-- commented line -->
+                    <div class="code-comment">// CLIENT ENGAGEMENT PROCESS</div>
+
+                    <!-- Steps Container -->
+                    <div class="steps-card">
+                        <div class="step-col">
+                            <div class="step-num">01</div>
+                            <div class="step-title">SCOPING</div>
+                            <div class="step-desc">Align business objectives, write detailed requirements, and scope MVP features.</div>
+                        </div>
+                        <div class="step-col">
+                            <div class="step-num">02</div>
+                            <div class="step-title">ARCHITECTURE</div>
+                            <div class="step-desc">Design domain models, LangGraph state-agent workflows, and database schemas.</div>
+                        </div>
+                        <div class="step-col">
+                            <div class="step-num">03</div>
+                            <div class="step-title">DEVELOPMENT</div>
+                            <div class="step-desc">Implement type-safe FastAPI/Django APIs and responsive React dashboard interfaces.</div>
+                        </div>
+                        <div class="step-col">
+                            <div class="step-num">04</div>
+                            <div class="step-title">DEPLOYMENT</div>
+                            <div class="step-desc">Dockerize microservices, script infrastructure via Terraform, and launch to AWS.</div>
+                        </div>
+                    </div>
+
+                    <!-- Side by Side Cards -->
+                    <div class="glow-cards-grid">
+                        <!-- Left Card: Services -->
+                        <div class="glow-card card-cyan">
+                            <h3 class="card-glow-title text-cyan">CORE SERVICES</h3>
+                            <ul class="bullets-list">
+                                <li>
+                                    <span class="bullet-cyan">✓</span>
+                                    <div><strong>Generative AI Systems</strong> — Custom LLM agents, stateful LangGraph workflows, and hybrid RAG search.</div>
+                                </li>
+                                <li>
+                                    <span class="bullet-cyan">✓</span>
+                                    <div><strong>Backend Engineering</strong> — High-performance REST & GraphQL APIs using FastAPI and Django.</div>
+                                </li>
+                                <li>
+                                    <span class="bullet-cyan">✓</span>
+                                    <div><strong>Cloud Scaling & DevOps</strong> — Container orchestration with Kubernetes, Docker, and CI/CD pipelines.</div>
+                                </li>
+                                <li>
+                                    <span class="bullet-cyan">✓</span>
+                                    <div><strong>Technical Architecture</strong> — Code audits, database optimization, and technology stack selection.</div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Right Card: Tech Stack -->
+                        <div class="glow-card card-yellow">
+                            <h3 class="card-glow-title text-yellow">PRODUCTION-READY STACK</h3>
+                            <ul class="bullets-list">
+                                <li>
+                                    <span class="bullet-yellow">→</span>
+                                    <div><strong>Python & APIs</strong> — FastAPI, Django REST Framework, Celery asynchronous task queues.</div>
+                                </li>
+                                <li>
+                                    <span class="bullet-yellow">→</span>
+                                    <div><strong>AI Frameworks</strong> — LangGraph, LangChain, OpenAI & Claude APIs, Qdrant vector databases.</div>
+                                </li>
+                                <li>
+                                    <span class="bullet-yellow">→</span>
+                                    <div><strong>Frontend & Web</strong> — React, Next.js, modern CSS layouts, type-safe TypeScript.</div>
+                                </li>
+                                <li>
+                                    <span class="bullet-yellow">→</span>
+                                    <div><strong>DevOps & Cloud</strong> — AWS, GCP, Docker, Kubernetes, Terraform infra-as-code scripting.</div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Green Banner -->
+                    <div class="green-banner">
+                        CLEAN ARCHITECTURE + ROBUST IMPLEMENTATION = RELIABLE SYSTEMS READY FOR <span class="green-glow-text">REAL USER TRAFFIC.</span>
+                    </div>
+
+                    <!-- Day Sprint Section -->
+                    <div class="roadmap-title">THE 5-PHASE SPRINT ROADMAP</div>
+                    <div class="roadmap-grid">
+                        <div class="day-card">
+                            <div class="day-badge">PHASE 1</div>
+                            <div class="day-text">Audit scope, finalize architecture</div>
+                        </div>
+                        <div class="day-card">
+                            <div class="day-badge">PHASE 2</div>
+                            <div class="day-text">Rapid API backend & agent logic</div>
+                        </div>
+                        <div class="day-card">
+                            <div class="day-badge">PHASE 3</div>
+                            <div class="day-text">Frontend dashboard & UI hookup</div>
+                        </div>
+                        <div class="day-card">
+                            <div class="day-badge">PHASE 4</div>
+                            <div class="day-text">AWS staging load & security tests</div>
+                        </div>
+                        <div class="day-card">
+                            <div class="day-badge">PHASE 5</div>
+                            <div class="day-text">Production launch & tech handoff</div>
+                        </div>
+                    </div>
+
+                    <!-- Poster Footer -->
+                    <div class="poster-footer">
+                        <div class="footer-quote">
+                            BUILD WITH INTEGRITY. SCALABILITY PREVENTS SYSTEM DOWNTIME — <span class="quote-orange">QUALITY PAYS OFF.</span>
+                        </div>
+                        <div class="footer-brand">AAKASH SAVANT</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- About Section ("Meet Your Partner") -->
+        <section class="section section-dark fade-in-section" id="about">
+            <div class="container about-grid">
+                <div class="about-visual">
+                    <div class="image-frame">
+                        <img src="aakash.png" alt="Aakash Savant AI Solutions Architect" loading="lazy" width="356" height="356">
+                    </div>
+                </div>
+                
+                <div class="about-body">
+                    <h2 class="section-title">Technology Is Easy.<br><span>Building The Right Product</span> Is Hard.</h2>
+                    <p>Most software projects fail because teams focus on features instead of outcomes. <strong>I help businesses bridge the gap between vision and execution</strong> by combining product strategy, AI implementation, software architecture, and engineering excellence.</p>
+                    <p>With expertise across AI systems, backend engineering, cloud infrastructure, SaaS platforms, automation workflows, and scalable product development, I help companies move from uncertainty to launch with a clear technical roadmap.</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-value">5+ Years</span>
+                            <span class="stat-label">Engineering Experience</span>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <span class="stat-value">AI + SaaS</span>
+                            <span class="stat-label">Primary Specialist Area</span>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <span class="stat-value">End-to-End</span>
+                            <span class="stat-label">Full Product Validation</span>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <span class="stat-value">Scale Ready</span>
+                            <span class="stat-label">Startup to Enterprise</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Case Studies Section -->
+        <section class="section section-dark fade-in-section" id="portfolio">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Built For <span>Real Business Outcomes</span></h2>
+                    <p class="section-subtitle">Every project starts with a business problem, not a technology decision.</p>
+                </div>
+                
+                <div class="portfolio-grid">
+                    <!-- Project 1 -->
+                    <div class="portfolio-card">
+                        <div class="portfolio-visual">
+                            <div class="portfolio-pattern pattern-1"></div>
+                            <span class="portfolio-tag">AI & Automation</span>
+                            <div class="portfolio-icon">🤖</div>
+                        </div>
+                        <div class="portfolio-details">
+                            <h3 class="portfolio-title">AI Automation Platform</h3>
+                            <p class="portfolio-desc">Designed intelligent agent workflows that reduced manual workflow effort and improved operational efficiency through AI-powered automation.</p>
+                            <div class="portfolio-meta">
+                                <span class="meta-tag">FastAPI</span>
+                                <span class="meta-tag">LangChain</span>
+                                <span class="meta-tag">Celery</span>
+                                <span class="meta-tag">AWS</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 2 -->
+                    <div class="portfolio-card">
+                        <div class="portfolio-visual">
+                            <div class="portfolio-pattern pattern-2"></div>
+                            <span class="portfolio-tag">SaaS Platform</span>
+                            <div class="portfolio-icon">💻</div>
+                        </div>
+                        <div class="portfolio-details">
+                            <h3 class="portfolio-title">
+                                <a href="https://rca.nirvriksh.com" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; color: inherit; transition: color 0.2s ease;">
+                                    Nirvriksh Retail SaaS
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-accent-cyan);"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                                </a>
+                            </h3>
+                            <p class="portfolio-desc">Developed a high-performance retail management SaaS platform for clothing business owners, optimizing inventory tracking, billing generation, and real-time sales reporting.</p>
+                            <div class="portfolio-meta">
+                                <span class="meta-tag">React</span>
+                                <span class="meta-tag">Django</span>
+                                <span class="meta-tag">PostgreSQL</span>
+                                <span class="meta-tag">REST API</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 3 -->
+                    <div class="portfolio-card">
+                        <div class="portfolio-visual">
+                            <div class="portfolio-pattern pattern-3"></div>
+                            <span class="portfolio-tag">Enterprise Scale</span>
+                            <div class="portfolio-icon">⚙️</div>
+                        </div>
+                        <div class="portfolio-details">
+                            <h3 class="portfolio-title">Enterprise Software Solutions</h3>
+                            <p class="portfolio-desc">Developed business-critical systems focused on reliability, performance optimization, and long-term codebase maintainability.</p>
+                            <div class="portfolio-meta">
+                                <span class="meta-tag">Python</span>
+                                <span class="meta-tag">Kubernetes</span>
+                                <span class="meta-tag">FastAPI</span>
+                                <span class="meta-tag">Terraform</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="outcome-banner">
+                    <div class="outcome-content">
+                        <div class="outcome-circle">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>
+                        <span class="outcome-text">Focused on business impact, system scalability, and user experience.</span>
+                    </div>
+                    <button class="btn btn-accent btn-book-trigger" style="white-space: nowrap;">Let's Build Yours</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive AI Feasibility Widget -->
+        <section class="section section-dark fade-in-section" id="roadmap">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">AI Feasibility & <span>Roadmap Planner</span></h2>
+                    <p class="section-subtitle">Draft a customized high-level technical recommendation for your project in under 30 seconds.</p>
+                </div>
+
+                <div class="generator-card">
+                    <div class="generator-form">
+                        <div>
+                            <h3 class="widget-title">Configure Your Build</h3>
+                            <p class="widget-desc">Provide parameters about your product idea to generate your initial architecture stack and execution phases.</p>
+                        </div>
+
+                        <div class="widget-group">
+                            <label class="widget-label" for="widget-business">Business Type</label>
+                            <select class="widget-select" id="widget-business">
+                                <option value="saas">SaaS Platform</option>
+                                <option value="edtech">EdTech Business</option>
+                                <option value="startup">Early-Stage Startup</option>
+                                <option value="enterprise">Enterprise Organization</option>
+                            </select>
+                        </div>
+
+                        <div class="widget-group">
+                            <label class="widget-label" for="widget-goal">Primary AI / Product Goal</label>
+                            <select class="widget-select" id="widget-goal">
+                                <option value="agents">Agentic AI & Operations Automation</option>
+                                <option value="mvp">Full Stack SaaS MVP (Zero to One)</option>
+                                <option value="scale">Scale Existing Backend & Cloud Systems</option>
+                                <option value="chat">Intelligent Chatbots & Custom RAG Systems</option>
+                            </select>
+                        </div>
+
+                        <div class="widget-group">
+                            <label class="widget-label" for="widget-timeline">Target Launch Timeline</label>
+                            <select class="widget-select" id="widget-timeline">
+                                <option value="1m">Under 1 Month (Rapid Validation / MVP)</option>
+                                <option value="3m">1 - 3 Months (Standard Production Launch)</option>
+                                <option value="6m">3+ Months (Complex Enterprise Scale)</option>
+                            </select>
+                        </div>
+
+                        <button class="btn btn-primary" id="btn-generate-roadmap" style="margin-top: 12px; width: 100%;">
+                            Generate My Architecture Roadmap
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        </button>
+                    </div>
+
+                    <!-- Interactive Generator Output -->
+                    <div class="generator-output" id="generator-output-box">
+                        <div class="output-placeholder" id="output-placeholder">
+                            <div class="output-placeholder-icon">⚙️</div>
+                            <h4 style="font-family: var(--font-heading); font-size: 1.2rem; font-weight: 700; color: #FFFFFF;">Configure and click Generate</h4>
+                            <p style="font-size: 0.85rem; max-width: 260px; margin-inline: auto; margin-top: 8px;">I'll formulate a recommended stack and phase-by-phase execution path for your business needs.</p>
+                        </div>
+
+                        <div class="output-content" id="output-content">
+                            <div class="output-header-block">
+                                <span class="output-stack-label">Recommended Stack</span>
+                                <h4 id="output-recommended-stack" class="output-stack-title">FastAPI + LangGraph + React</h4>
+                            </div>
+
+                            <div style="display: flex; flex-direction: column; gap: 16px;" id="roadmap-steps-list">
+                                <!-- Populated dynamically by script -->
+                            </div>
+
+                            <button class="btn btn-accent btn-book-trigger" style="margin-top: 24px; padding: 12px; font-size: 0.95rem; width: 100%;">
+                                Claim Free Architecture Review
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Testimonials Section -->
+        <section class="section section-dark fade-in-section" id="testimonials">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">What <span>Clients Value</span></h2>
+                    <p class="section-subtitle">Real experiences and feedback from startup founders who partnered with me.</p>
+                </div>
+                
+                <div class="testimonials-grid">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars" aria-label="5 stars rating">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                        </div>
+                        <p class="testimonial-quote">"Aakash brings strong technical depth while always keeping the business objective in focus. He quickly identifies practical solutions and executes efficiently."</p>
+                        <div class="testimonial-client">
+                            <div class="client-avatar">SL</div>
+                            <div class="client-info">
+                                <span class="client-name">Siddharth L.</span>
+                                <span class="client-role">Founder, SaaS Automation Startup</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars" aria-label="5 stars rating">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                        </div>
+                        <p class="testimonial-quote">"From architecture planning to deployment, the process was structured, transparent, and focused on outcomes."</p>
+                        <div class="testimonial-client">
+                            <div class="client-avatar">MD</div>
+                            <div class="client-info">
+                                <span class="client-name">Marcus D.</span>
+                                <span class="client-role">VP Product, EdTech Enterprise</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars" aria-label="5 stars rating">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                        </div>
+                        <p class="testimonial-quote">"Excellent understanding of AI, backend systems, cloud infrastructure, and product development. A valuable technical partner."</p>
+                        <div class="testimonial-client">
+                            <div class="client-avatar">AK</div>
+                            <div class="client-info">
+                                <span class="client-name">Anand K.</span>
+                                <span class="client-role">Founder & CEO, HealthTech Ventures</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <section class="section section-dark" id="contact">
+            <div class="container">
+                <div class="cta-panel">
+                    <h2 class="cta-headline">Ready To Build Something That Matters?</h2>
+                    <p class="cta-subheadline">Whether you're launching an MVP, scoping an AI system, or optimizing cloud environments, let's establish a fast execution strategy.</p>
+                    <div class="cta-actions">
+                        <button class="btn btn-primary btn-book-trigger">Book Your Discovery Call</button>
+                        <button class="btn btn-secondary btn-book-trigger">Claim Free Audit</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid-layout">
+                <div>
+                    <a href="#" class="logo">
+                        Aakash Savant
+                        <span class="logo-dot" aria-hidden="true"></span>
+                    </a>
+                    <p class="footer-desc">Helping startups and SaaS teams build scalable, high-performance AI-powered products and software systems from concept to cloud-native production.</p>
+                </div>
+                
+                <div class="footer-links-grid">
+                    <div>
+                        <h4 class="footer-col-title">Services</h4>
+                        <ul class="footer-links-list">
+                            <li><a href="#poster" class="footer-link-item">AI Product Development</a></li>
+                            <li><a href="#poster" class="footer-link-item">SaaS Engineering</a></li>
+                            <li><a href="#poster" class="footer-link-item">Cloud & DevOps</a></li>
+                            <li><a href="#poster" class="footer-link-item">Technical Consulting</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="footer-col-title">Connect</h4>
+                        <ul class="footer-links-list">
+                            <li>
+                                <a href="mailto:hello@aakashsavant.com" class="footer-link-item">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                    hello@aakashsavant.com
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.linkedin.com/in/aakashsavant/" target="_blank" rel="noopener noreferrer" class="footer-link-item">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                                    LinkedIn Profile
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom-row">
+                <p>&copy; <span id="current-year">2026</span> Aakash Savant. All rights reserved.</p>
+                <p>AI Solutions Architect | Senior Python Engineer | SaaS Partner</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Calendly-style Slide-out Booking Drawer -->
+    <div class="drawer-overlay" id="booking-drawer" aria-hidden="true">
+        <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="booking-drawer-title" style="max-width: 650px;">
+            <div class="drawer-header">
+                <span class="drawer-title" id="booking-drawer-title">Book a Discovery Session</span>
+                <button class="drawer-close btn-close-booking" aria-label="Close booking drawer">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            
+            <div class="drawer-content" style="padding: 0; overflow: hidden; height: 100%;">
+                <!-- Cal.com Embedded Iframe -->
+                <iframe src="https://cal.com/retailos-demo/30min" style="width: 100%; height: 100%; border: none;" allow="camera; microphone; autoplay; encrypted-media; picture-in-picture"></iframe>
+                
+                <!-- Original form elements kept in a hidden container to prevent JS errors -->
+                <div style="display: none;">
+                    <!-- Progress Line -->
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-indicator"></div>
+                    </div>
+                    
+                    <!-- Step 1: Select Service -->
+                    <div class="step-container active" id="step-1">
+                        <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 8px;">Select a discussion topic</h3>
+                        <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 20px;">Choose the area you want to focus on during our call.</p>
+                        
+                        <div class="option-grid">
+                            <div class="option-card" data-value="ai">
+                                <span class="option-icon">🤖</span>
+                                <span class="option-title">AI Product MVP</span>
+                                <span class="option-desc">Build agents, RAG, bots, or workflow automation from scratch.</span>
+                            </div>
+                            <div class="option-card" data-value="saas">
+                                <span class="option-icon">💻</span>
+                                <span class="option-title">SaaS Web App</span>
+                                <span class="option-desc">Create robust FastAPI/Django backends and React frontends.</span>
+                            </div>
+                            <div class="option-card" data-value="cloud">
+                                <span class="option-icon">☁️</span>
+                                <span class="option-title">Cloud Scaling</span>
+                                <span class="option-desc">Optimize databases, containerize servers, scale on AWS/GCP.</span>
+                            </div>
+                            <div class="option-card" data-value="consult">
+                                <span class="option-icon">🔍</span>
+                                <span class="option-title">Tech Consulting</span>
+                                <span class="option-desc">Review architectures, scope features, build roadmaps.</span>
+                            </div>
+                            <div class="option-card" data-value="mentoring">
+                                <span class="option-icon">🎓</span>
+                                <span class="option-title">1-on-1 Mentoring</span>
+                                <span class="option-desc">Learn full-stack engineering, production systems, and design architectures hand-in-hand.</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2: Date & Time Picker -->
+                    <div class="step-container" id="step-2">
+                        <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 8px;">Select a Date & Time</h3>
+                        <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 20px;">Times are shown in your local timezone.</p>
+                        
+                        <div class="calendar-mock">
+                            <div class="calendar-header">
+                                <span id="calendar-month">June 2026</span>
+                            </div>
+                            <div class="calendar-days">
+                                <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+                            </div>
+                            <div class="calendar-grid" id="calendar-dates-grid">
+                                <!-- Populated dynamically by script -->
+                            </div>
+                        </div>
+                        
+                        <div class="time-slots" id="slots-container">
+                            <!-- Populated dynamically when date selected -->
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Client Details Form -->
+                    <form class="step-container" id="step-3" onsubmit="return false;">
+                        <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 8px;">Let's customize your call</h3>
+                        <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 20px;">Tell me about your product goals so I can prepare.</p>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="client-name">Your Name</label>
+                            <input class="form-input" type="text" id="client-name" required placeholder="Aakash Savant">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="client-email">Email Address</label>
+                            <input class="form-input" type="email" id="client-email" required placeholder="you@domain.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="client-phone">Phone Number</label>
+                            <div style="display: flex; gap: 8px;">
+                                <select class="form-input" id="client-country-code" style="width: 110px; flex-shrink: 0; padding-inline: 8px; cursor: pointer; text-align: left;">
+                                    <option value="+1">🇺🇸 +1</option>
+                                    <option value="+91" selected>🇮🇳 +91</option>
+                                    <option value="+44">🇬🇧 +44</option>
+                                    <option value="+61">🇦🇺 +61</option>
+                                    <option value="+49">🇩🇪 +49</option>
+                                    <option value="+33">🇫🇷 +33</option>
+                                    <option value="+81">🇯🇵 +81</option>
+                                    <option value="+65">🇸🇬 +65</option>
+                                    <option value="+971">🇦🇪 +971</option>
+                                    <option value="+55">🇧🇷 +55</option>
+                                    <option value="+27">🇿🇦 +27</option>
+                                </select>
+                                <input class="form-input" type="tel" id="client-phone" required placeholder="(555) 000-0000" style="flex-grow: 1;">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="project-desc">What is your project goal / bottleneck?</label>
+                            <textarea class="form-textarea" id="project-desc" rows="4" required placeholder="I am building a SaaS app and need to design an agentic document indexing workflow..."></textarea>
+                        </div>
+                    </form>
+                    
+                    <!-- Step Success Confirmation -->
+                    <div class="success-container" id="step-success">
+                        <div class="success-icon">✓</div>
+                        <h3 style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 800;">Discovery Session Requested!</h3>
+                        <p id="success-confirmation-text" style="font-size: 0.95rem; color: var(--color-text-muted); line-height: 1.5; max-width: 420px; margin-inline: auto;">
+                            Hi, I've received your request. I'll send a calendar invite and video link shortly.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="drawer-footer" id="drawer-footer-actions" style="display: none !important;">
+                <button class="btn btn-secondary" id="btn-back" style="visibility: hidden;">Back</button>
+                <button class="btn btn-primary" id="btn-next" disabled>Next</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 0. Cinematic Hero Canvas Animation Engine
+            (() => {
+                const canvas = document.getElementById('hero-canvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                const scrollContainer = document.getElementById('hero-section');
+                const heroTextContent = document.getElementById('hero-text-content');
+                const scrollIndicator = document.getElementById('hero-scroll-indicator');
+
+                let width = 0;
+                let height = 0;
+                let dpr = 1;
+
+                function resize() {
+                    dpr = window.devicePixelRatio || 1;
+                    width = window.innerWidth;
+                    height = window.innerHeight;
+                    canvas.width = width * dpr;
+                    canvas.height = height * dpr;
+                    canvas.style.width = width + 'px';
+                    canvas.style.height = height + 'px';
+                    ctx.scale(dpr, dpr);
+                }
+                window.addEventListener('resize', resize);
+                resize();
+
+                let scrollProgress = 0;
+                let smoothProgress = 0;
+
+                window.addEventListener('scroll', () => {
+                    const rect = scrollContainer.getBoundingClientRect();
+                    const totalScrollable = scrollContainer.clientHeight - window.innerHeight;
+                    if (totalScrollable > 0) {
+                        const scrolled = -rect.top;
+                        scrollProgress = Math.max(0, Math.min(1, scrolled / totalScrollable));
+                    }
+                });
+
+                // Generate background particles
+                const particles = [];
+                for (let i = 0; i < 60; i++) {
+                    particles.push({
+                        x: Math.random(),
+                        y: Math.random(),
+                        vx: (Math.random() - 0.5) * 0.0003,
+                        vy: (Math.random() - 0.5) * 0.0003,
+                        size: Math.random() * 1.5 + 0.5,
+                        alpha: Math.random() * 0.4 + 0.2,
+                        pulseSpeed: Math.random() * 0.02 + 0.005,
+                        pulseFactor: 0
+                    });
+                }
+
+                // Node definitions
+                const nodes = [
+                    {
+                        id: 'ui',
+                        label1: 'Disjointed UI Idea 💡',
+                        label2: 'Wireframe Spec',
+                        label3: 'React App Client',
+                        label4: 'React Client',
+                        xChaotic: -0.25, yChaotic: -0.22,
+                        xTarget: -0.28, yTarget: -0.05,
+                        icon: '💻',
+                        color: '#00D2FF', // cyan
+                        details: ['CSS Layout', 'State Stores', 'Forms API']
+                    },
+                    {
+                        id: 'api',
+                        label1: 'Unsecured Endpoint 🚧',
+                        label2: 'OpenAPI Schema',
+                        label3: 'FastAPI Service',
+                        label4: 'FastAPI API',
+                        xChaotic: -0.22, yChaotic: 0.28,
+                        xTarget: -0.10, yTarget: -0.05,
+                        icon: '⚡',
+                        color: '#00FF9D', // green
+                        details: ['Auth Guard', 'Rate Limiter', 'Pydantic Models']
+                    },
+                    {
+                        id: 'agent',
+                        label1: 'Spaghetti Script 📁',
+                        label2: 'LangGraph States',
+                        label3: 'LangGraph Core',
+                        label4: 'AI Agent Core',
+                        xChaotic: 0.08, yChaotic: -0.26,
+                        xTarget: 0.08, yTarget: -0.05,
+                        icon: '🧠',
+                        color: '#FFFFFF', // white
+                        details: ['Supervisor Agent', 'State Tracker', 'Tool Binding']
+                    },
+                    {
+                        id: 'vector',
+                        label1: 'Slow Text Index 🔎',
+                        label2: 'Vector Spec',
+                        label3: 'Pinecone DB',
+                        label4: 'Pinecone Vector DB',
+                        xChaotic: 0.28, yChaotic: -0.18,
+                        xTarget: 0.26, yTarget: -0.20,
+                        icon: '🌌',
+                        color: '#00D2FF', // cyan
+                        details: ['pgvector', 'Embedding cache', 'Cosine Search']
+                    },
+                    {
+                        id: 'db',
+                        label1: 'Isolated Database ❌',
+                        label2: 'Relational Schema',
+                        label3: 'PostgreSQL DB',
+                        label4: 'PostgreSQL DB',
+                        xChaotic: 0.30, yChaotic: 0.22,
+                        xTarget: 0.26, yTarget: 0.10,
+                        icon: '💾',
+                        color: '#00FF9D', // green
+                        details: ['Aurora Cluster', 'Read Replicas', 'Indexed Tables']
+                    },
+                    {
+                        id: 'infra',
+                        label1: 'Manual Deployment 🛠️',
+                        label2: 'Terraform Plan',
+                        label3: 'Docker Service',
+                        label4: 'AWS Infrastructure',
+                        xChaotic: -0.06, yChaotic: 0.26,
+                        xTarget: 0.08, yTarget: 0.20,
+                        icon: '☁️',
+                        color: '#94A3B8', // gray
+                        details: ['ECS Containers', 'VPC Routing', 'CI/CD Pipeline']
+                    }
+                ];
+
+                // Request pulses along paths
+                const pulses = [];
+
+                // Keep track of ticks for continuous time-based renders
+                let ticks = 0;
+
+                // Log ticker system
+                const logMessages = [
+                    "[SYS] Client initialised, waiting for handshake...",
+                    "[SYS] Connection established. Handshake 200 OK",
+                    "[API] Incoming connection request from Client UI...",
+                    "[API] Authentication verified. JWT validation success",
+                    "[AGENT] State updated: initialised session variable",
+                    "[AGENT] Executing prompt: construct system architecture summary",
+                    "[AGENT] Active task delegated to Supervisor Agent",
+                    "[AGENT] Routing request to Pinecone Vector Database...",
+                    "[VECTOR] Embedding search triggered: 1536-dim tensor cosine match",
+                    "[VECTOR] Returned 3 semantic context matches (latency 12ms)",
+                    "[AGENT] Injecting matches into LLM prompt template...",
+                    "[DB] Connection pool scale: 12 active connections",
+                    "[DB] SELECT query executed: user details fetched (latency 4ms)",
+                    "[AGENT] Output generated. Finalizing text stream...",
+                    "[API] Streaming response frame chunk 1-48 loaded",
+                    "[SYS] Health check telemetry system reporting healthy",
+                    "[SYS] Infrastructure memory usage: 12.4% CPU, 1.2GB RAM"
+                ];
+                const activeLogs = [];
+                let logTimer = 0;
+
+                // Telemetry mini-chart array
+                const telemetryPoints = [];
+                for (let i = 0; i < 40; i++) {
+                    telemetryPoints.push(Math.random() * 30 + 35); // base latency 35-65ms
+                }
+
+                function drawBackgroundGrid(p, time) {
+                    ctx.save();
+                    // Basic background fade
+                    ctx.fillStyle = '#030508';
+                    ctx.fillRect(0, 0, width, height);
+
+                    // Grid transparency and offset
+                    let gridOpacity = 0.06;
+                    let gridSize = 64;
+
+                    if (p < 0.2) {
+                        gridOpacity = 0.04 + (0.2 - p) * 0.08;
+                    } else if (p > 0.8) {
+                        gridOpacity = 0.06 * (1 - (p - 0.8) / 0.2);
+                    }
+
+                    ctx.strokeStyle = `rgba(0, 210, 255, ${gridOpacity})`;
+                    ctx.lineWidth = 1;
+
+                    // Draw grid lines
+                    const offsetX = (time * 10) % gridSize;
+                    const offsetY = (time * 10) % gridSize;
+
+                    ctx.beginPath();
+                    for (let x = offsetX; x < width; x += gridSize) {
+                        ctx.moveTo(Math.floor(x), 0);
+                        ctx.lineTo(Math.floor(x), height);
+                    }
+                    for (let y = offsetY; y < height; y += gridSize) {
+                        ctx.moveTo(0, Math.floor(y));
+                        ctx.lineTo(width, Math.floor(y));
+                    }
+                    ctx.stroke();
+
+                    // Radial glow to create Vercel/Stripe style aura
+                    const glowGrad = ctx.createRadialGradient(
+                        width / 2, height / 2, 0,
+                        width / 2, height / 2, Math.max(width, height) * 0.7
+                    );
+                    glowGrad.addColorStop(0, 'rgba(0, 210, 255, 0.04)');
+                    glowGrad.addColorStop(0.3, 'rgba(0, 255, 157, 0.015)');
+                    glowGrad.addColorStop(1, 'transparent');
+
+                    ctx.fillStyle = glowGrad;
+                    ctx.fillRect(0, 0, width, height);
+                    ctx.restore();
+                }
+
+                function drawParticles() {
+                    ctx.save();
+                    particles.forEach(pt => {
+                        // Float particles
+                        pt.x += pt.vx;
+                        pt.y += pt.vy;
+
+                        // Wrap edges
+                        if (pt.x < 0) pt.x = 1;
+                        if (pt.x > 1) pt.x = 0;
+                        if (pt.y < 0) pt.y = 1;
+                        if (pt.y > 1) pt.y = 0;
+
+                        // Pulsate sizes
+                        pt.pulseFactor += pt.pulseSpeed;
+                        const currentSize = pt.size * (1 + Math.sin(pt.pulseFactor) * 0.3);
+
+                        const px = Math.floor(pt.x * width);
+                        const py = Math.floor(pt.y * height);
+
+                        ctx.fillStyle = `rgba(0, 255, 157, ${pt.alpha})`;
+                        ctx.beginPath();
+                        ctx.arc(px, py, currentSize, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+                    ctx.restore();
+                }
+
+                function drawStartupIdeaChaos(p, time, cx, cy) {
+                    ctx.save();
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+                    ctx.lineWidth = 1.5;
+
+                    // Draw chaotic fragmented wireframe rectangles
+                    const wNum = 4;
+                    for (let i = 0; i < wNum; i++) {
+                        const shiftX = Math.sin(time + i * 2) * 15;
+                        const shiftY = Math.cos(time + i * 3) * 15;
+                        ctx.beginPath();
+                        ctx.rect(Math.floor(cx - 300 + i * 150 + shiftX), Math.floor(cy - 200 + i * 80 + shiftY), 200, 120);
+                        ctx.stroke();
+                        
+                        ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
+                        ctx.font = '8px monospace';
+                        ctx.fillText(`IDEATION_WF_${i}.draft`, Math.floor(cx - 290 + i * 150 + shiftX), Math.floor(cy - 185 + i * 80 + shiftY));
+                    }
+
+                    // Node connector lines (broken, chaotic)
+                    ctx.strokeStyle = 'rgba(255, 0, 100, 0.1)';
+                    ctx.beginPath();
+                    nodes.forEach((n, idx) => {
+                        if (idx % 2 === 0 && idx < nodes.length - 1) {
+                            const nextNode = nodes[idx + 1];
+                            const x1 = cx + n.xChaotic * width + Math.sin(time + idx) * 8;
+                            const y1 = cy + n.yChaotic * height + Math.cos(time + idx) * 8;
+                            const x2 = cx + nextNode.xChaotic * width + Math.sin(time + idx + 1) * 8;
+                            const y2 = cy + nextNode.yChaotic * height + Math.cos(time + idx + 1) * 8;
+                            
+                            ctx.moveTo(Math.floor(x1), Math.floor(y1));
+                            ctx.lineTo(Math.floor(x1 + (x2 - x1) * 0.4), Math.floor(y1));
+                            ctx.moveTo(Math.floor(x1 + (x2 - x1) * 0.6), Math.floor(y2));
+                            ctx.lineTo(Math.floor(x2), Math.floor(y2));
+                        }
+                    });
+                    ctx.stroke();
+
+                    // Render disconnected chaotic nodes
+                    nodes.forEach((n, idx) => {
+                        const waveX = Math.sin(time + idx * 1.5) * 12;
+                        const waveY = Math.cos(time + idx * 2.2) * 12;
+
+                        const nx = Math.floor(cx + n.xChaotic * width + waveX);
+                        const ny = Math.floor(cy + n.yChaotic * height + waveY);
+
+                        ctx.fillStyle = 'rgba(255, 68, 68, 0.03)';
+                        ctx.strokeStyle = 'rgba(255, 68, 68, 0.2)';
+                        ctx.lineWidth = 1;
+                        
+                        ctx.beginPath();
+                        ctx.arc(nx, ny, 28, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.stroke();
+
+                        ctx.font = '14px Arial';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(n.icon, nx, ny);
+
+                        ctx.font = '9px monospace';
+                        ctx.fillStyle = 'rgba(255, 100, 100, 0.7)';
+                        ctx.fillText(n.label1, nx, ny + 42);
+
+                        // Red error status dots
+                        ctx.fillStyle = 'rgba(255, 0, 0, 0.6)';
+                        ctx.beginPath();
+                        ctx.arc(nx + 18, ny - 18, 3.5, 0, Math.PI*2);
+                        ctx.fill();
+                    });
+                    ctx.restore();
+                }
+
+                function drawArchitecturePlanning(p, time, cx, cy) {
+                    ctx.save();
+                    
+                    const blueprintOpacity = p * 0.12;
+                    ctx.strokeStyle = `rgba(0, 210, 255, ${blueprintOpacity})`;
+                    ctx.lineWidth = 0.5;
+                    
+                    const gridStep = 24;
+                    ctx.beginPath();
+                    for (let x = cx - 450; x <= cx + 450; x += gridStep) {
+                        ctx.moveTo(Math.floor(x), Math.floor(cy - 250));
+                        ctx.lineTo(Math.floor(x), Math.floor(cy + 250));
+                    }
+                    for (let y = cy - 250; y <= cy + 250; y += gridStep) {
+                        ctx.moveTo(Math.floor(cx - 450), Math.floor(y));
+                        ctx.lineTo(Math.floor(cx + 450), Math.floor(y));
+                    }
+                    ctx.stroke();
+
+                    // Connecting lines forming (dotted blueprint lines)
+                    ctx.strokeStyle = `rgba(0, 210, 255, ${p * 0.3})`;
+                    ctx.lineWidth = 1;
+                    ctx.setLineDash([4, 4]);
+
+                    const links = [
+                        ['ui', 'api'],
+                        ['api', 'agent'],
+                        ['agent', 'vector'],
+                        ['agent', 'db'],
+                        ['agent', 'infra']
+                    ];
+
+                    links.forEach(([fromId, toId]) => {
+                        const fromNode = nodes.find(n => n.id === fromId);
+                        const toNode = nodes.find(n => n.id === toId);
+
+                        const fx = cx + lerp(fromNode.xChaotic * width, fromNode.xTarget * width, p);
+                        const fy = cy + lerp(fromNode.yChaotic * height, fromNode.yTarget * height, p);
+                        const tx = cx + lerp(toNode.xChaotic * width, toNode.xTarget * width, p);
+                        const ty = cy + lerp(toNode.yChaotic * height, toNode.yTarget * height, p);
+
+                        ctx.beginPath();
+                        ctx.moveTo(Math.floor(fx), Math.floor(fy));
+                        ctx.lineTo(Math.floor(tx), Math.floor(ty));
+                        ctx.stroke();
+                    });
+
+                    ctx.setLineDash([]); // Reset line dash
+
+                    // Draw nodes transitioning
+                    nodes.forEach((n, idx) => {
+                        const waveX = Math.sin(time + idx * 1.5) * 12 * (1 - p);
+                        const waveY = Math.cos(time + idx * 2.2) * 12 * (1 - p);
+                        
+                        const curX = Math.floor(cx + lerp(n.xChaotic * width + waveX, n.xTarget * width, p));
+                        const curY = Math.floor(cy + lerp(n.yChaotic * height + waveY, n.yTarget * height, p));
+
+                        ctx.fillStyle = `rgba(8, 11, 17, ${0.4 + p * 0.45})`;
+                        ctx.strokeStyle = `rgba(0, 210, 255, ${0.15 + p * 0.4})`;
+                        ctx.lineWidth = 1;
+
+                        const w = 125;
+                        const h = 48;
+                        ctx.beginPath();
+                        ctx.roundRect(curX - w/2, curY - h/2, w, h, 6);
+                        ctx.fill();
+                        ctx.stroke();
+
+                        ctx.font = '14px Arial';
+                        ctx.textAlign = 'left';
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.fillText(n.icon, curX - w/2 + 8, Math.floor(curY + 2));
+
+                        // Labels
+                        ctx.font = '9px monospace';
+                        ctx.fillStyle = p < 0.5 ? 'rgba(255, 100, 100, 0.8)' : 'rgba(0, 210, 255, 0.9)';
+                        ctx.fillText(n.label2, curX - w/2 + 28, Math.floor(curY - 4));
+                        
+                        ctx.font = '7px monospace';
+                        ctx.fillStyle = 'rgba(255,255,255,0.4)';
+                        ctx.fillText('COORD LOCKED [OK]', curX - w/2 + 28, Math.floor(curY + 8));
+                    });
+
+                    ctx.restore();
+                }
+
+                function drawBackendAssembly(p, time, cx, cy) {
+                    ctx.save();
+
+                    const links = [
+                        ['ui', 'api'],
+                        ['api', 'agent'],
+                        ['agent', 'vector'],
+                        ['agent', 'db'],
+                        ['agent', 'infra']
+                    ];
+
+                    links.forEach(([fromId, toId]) => {
+                        const fromNode = nodes.find(n => n.id === fromId);
+                        const toNode = nodes.find(n => n.id === toId);
+
+                        const fx = cx + fromNode.xTarget * width;
+                        const fy = cy + fromNode.yTarget * height;
+                        const tx = cx + toNode.xTarget * width;
+                        const ty = cy + toNode.yTarget * height;
+
+                        // Glow layer
+                        ctx.strokeStyle = 'rgba(0, 255, 157, 0.25)';
+                        ctx.lineWidth = 3;
+                        ctx.beginPath();
+                        ctx.moveTo(Math.floor(fx), Math.floor(fy));
+                        ctx.lineTo(Math.floor(tx), Math.floor(ty));
+                        ctx.stroke();
+                        
+                        // Solid core connection
+                        ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    });
+
+                    // Update and draw pulse particles along lines
+                    if (Math.random() < 0.12 && pulses.length < 15) {
+                        const link = links[Math.floor(Math.random() * links.length)];
+                        pulses.push({
+                            link: link,
+                            progress: 0,
+                            speed: 0.015 + Math.random() * 0.01
+                        });
+                    }
+
+                    ctx.fillStyle = '#00FF9D';
+                    
+                    for (let i = pulses.length - 1; i >= 0; i--) {
+                        const pulse = pulses[i];
+                        pulse.progress += pulse.speed;
+                        if (pulse.progress >= 1) {
+                            pulses.splice(i, 1);
+                            continue;
+                        }
+
+                        const fromNode = nodes.find(n => n.id === pulse.link[0]);
+                        const toNode = nodes.find(n => n.id === pulse.link[1]);
+
+                        const fx = cx + fromNode.xTarget * width;
+                        const fy = cy + fromNode.yTarget * height;
+                        const tx = cx + toNode.xTarget * width;
+                        const ty = cy + toNode.yTarget * height;
+
+                        const px = fx + (tx - fx) * pulse.progress;
+                        const py = fy + (ty - fy) * pulse.progress;
+
+                        ctx.beginPath();
+                        ctx.arc(Math.floor(px), Math.floor(py), 3, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    // Render solid active server boxes
+                    nodes.forEach((n, idx) => {
+                        const curX = Math.floor(cx + n.xTarget * width);
+                        const curY = Math.floor(cy + n.yTarget * height);
+
+                        ctx.fillStyle = '#080B11';
+                        ctx.strokeStyle = n.color === '#FFFFFF' ? 'rgba(255, 255, 255, 0.15)' : `${n.color}2A`;
+                        ctx.lineWidth = 1.5;
+
+                        const w = 135;
+                        const h = 55;
+                        
+                        ctx.beginPath();
+                        ctx.roundRect(curX - w/2, curY - h/2, w, h, 8);
+                        ctx.fill();
+                        ctx.stroke();
+
+                        // Node color left accent bar
+                        ctx.fillStyle = n.color;
+                        ctx.beginPath();
+                        ctx.roundRect(curX - w/2 + 2, curY - h/2 + 6, 3, h - 12, 1);
+                        ctx.fill();
+
+                        // Icon
+                        ctx.font = '14px Arial';
+                        ctx.textAlign = 'left';
+                        ctx.fillText(n.icon, curX - w/2 + 10, Math.floor(curY + 2));
+
+                        // Labels
+                        ctx.font = '10px monospace';
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.fillText(n.label3, curX - w/2 + 30, Math.floor(curY - 4));
+
+                        ctx.font = '7.5px monospace';
+                        ctx.fillStyle = 'rgba(255,255,255,0.45)';
+                        ctx.fillText(n.details[0], curX - w/2 + 30, Math.floor(curY + 7));
+                        ctx.fillText(n.details[1], curX - w/2 + 30, Math.floor(curY + 16));
+                    });
+
+                    ctx.restore();
+                }
+
+                function drawCloudInfrastructure(p, time, cx, cy) {
+                    ctx.save();
+
+                    // Draw connections & pulses
+                    drawBackendAssembly(0.5, time, cx, cy);
+
+                    const infraNode = nodes.find(n => n.id === 'infra');
+                    const ix = Math.floor(cx + infraNode.xTarget * width);
+                    const iy = Math.floor(cy + infraNode.yTarget * height);
+
+                    ctx.strokeStyle = 'rgba(0, 210, 255, 0.15)';
+                    ctx.lineWidth = 1;
+                    ctx.setLineDash([5, 5]);
+
+                    const cW = 280;
+                    const cH = 100;
+                    ctx.beginPath();
+                    ctx.roundRect(ix - cW/2, iy - cH/2, cW, cH, 12);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    ctx.fillStyle = '#00D2FF';
+                    ctx.font = '8px monospace';
+                    ctx.fillText('DEPLOYMENT VPC CLUSTER', ix - cW/2 + 10, iy - cH/2 + 12);
+
+                    // Mini server stacks inside cluster box
+                    const stackNum = 3;
+                    const blockW = 60;
+                    const blockH = 24;
+                    for (let i = 0; i < stackNum; i++) {
+                        const bx = Math.floor(ix - 90 + i * 85);
+                        const by = Math.floor(iy + 10);
+
+                        ctx.fillStyle = '#0C1019';
+                        ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.roundRect(bx - blockW/2, by - blockH/2, blockW, blockH, 4);
+                        ctx.fill();
+                        ctx.stroke();
+
+                        ctx.fillStyle = Math.sin(time * 3 + i) > 0 ? '#00FF9D' : 'rgba(0, 255, 157, 0.2)';
+                        ctx.beginPath();
+                        ctx.arc(bx - blockW/2 + 8, by, 2, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.font = '7px monospace';
+                        const stackNames = ['EC2_POD', 'API_GATE', 'CEL_Q'];
+                        ctx.fillText(stackNames[i], bx - blockW/2 + 14, Math.floor(by + 3));
+                    }
+
+                    // Bezier loop API to Postgres
+                    ctx.strokeStyle = `rgba(0, 255, 157, ${p * 0.25})`;
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    const apiN = nodes.find(n => n.id === 'api');
+                    const ax = cx + apiN.xTarget * width;
+                    const ay = cy + apiN.yTarget * height;
+                    const dbN = nodes.find(n => n.id === 'db');
+                    const dx = cx + dbN.xTarget * width;
+                    const dy = cy + dbN.yTarget * height;
+
+                    ctx.moveTo(Math.floor(ax), Math.floor(ay));
+                    ctx.bezierCurveTo(Math.floor(ax + 100), Math.floor(ay - 80), Math.floor(dx - 100), Math.floor(dy - 80), Math.floor(dx), Math.floor(dy));
+                    ctx.stroke();
+
+                    ctx.restore();
+                }
+
+                function drawProductionConvergence(p, time, cx, cy) {
+                    ctx.save();
+
+                    const collapseProgress = Math.min(1, p * 1.5);
+                    
+                    nodes.forEach((n, idx) => {
+                        const fx = cx + n.xTarget * width;
+                        const fy = cy + n.yTarget * height;
+
+                        const curX = lerp(fx, cx, collapseProgress);
+                        const curY = lerp(fy, cy, collapseProgress);
+
+                        if (collapseProgress < 0.99) {
+                            const opacity = 1 - collapseProgress;
+                            ctx.fillStyle = `rgba(8, 11, 17, ${opacity})`;
+                            ctx.strokeStyle = `${n.color}${Math.floor(opacity * 255).toString(16).padStart(2, '0')}`;
+                            ctx.lineWidth = 1;
+                            
+                            ctx.beginPath();
+                            ctx.arc(Math.floor(curX), Math.floor(curY), 12, 0, Math.PI * 2);
+                            ctx.fill();
+                            ctx.stroke();
+                        }
+                    });
+
+                    // Render Cybernet Core in the center
+                    const coreScale = Math.max(0, (p - 0.1) / 0.9);
+                    const coreRadius = 75 * coreScale;
+
+                    if (coreRadius > 0) {
+                        // Glowing ambient halo
+                        const haloGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreRadius * 2.2);
+                        haloGrad.addColorStop(0, 'rgba(0, 210, 255, 0.08)');
+                        haloGrad.addColorStop(0.5, 'rgba(0, 255, 157, 0.04)');
+                        haloGrad.addColorStop(1, 'transparent');
+                        ctx.fillStyle = haloGrad;
+                        ctx.beginPath();
+                        ctx.arc(cx, cy, coreRadius * 2.2, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        // Outer rotating dashed rings
+                        ctx.lineWidth = 1.5;
+                        
+                        ctx.strokeStyle = 'rgba(0, 210, 255, 0.6)';
+                        ctx.setLineDash([15, 15]);
+                        ctx.beginPath();
+                        ctx.arc(cx, cy, coreRadius * 1.3, time * 0.5, time * 0.5 + Math.PI * 2);
+                        ctx.stroke();
+
+                        ctx.strokeStyle = 'rgba(0, 255, 157, 0.4)';
+                        ctx.setLineDash([8, 10]);
+                        ctx.beginPath();
+                        ctx.arc(cx, cy, coreRadius * 1.5, -time * 0.3, -time * 0.3 + Math.PI * 2);
+                        ctx.stroke();
+
+                        ctx.setLineDash([]); // Reset dash
+
+                        // Core body
+                        const coreGrad = ctx.createRadialGradient(cx, cy, coreRadius * 0.2, cx, cy, coreRadius);
+                        coreGrad.addColorStop(0, '#0F1A2C');
+                        coreGrad.addColorStop(0.6, '#070C14');
+                        coreGrad.addColorStop(1, '#020407');
+                        ctx.fillStyle = coreGrad;
+                        ctx.strokeStyle = '#00FF9D';
+                        ctx.lineWidth = 2;
+                        
+                        ctx.beginPath();
+                        ctx.arc(cx, cy, coreRadius, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.stroke();
+
+                        // Center emblem / glowing microchip
+                        ctx.fillStyle = '#00FF9D';
+                        ctx.beginPath();
+                        ctx.arc(cx, cy, coreRadius * 0.15, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        // Text labels inside core
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.font = 'bold 8.5px monospace';
+                        ctx.textAlign = 'center';
+                        ctx.fillText('AI OPERATING CORE', cx, cy - 12);
+                        
+                        ctx.fillStyle = '#00FF9D';
+                        ctx.font = '7.5px monospace';
+                        ctx.fillText('ACTIVE // LIVE', cx, cy + 14);
+
+                        // Pulsing glowing ring index
+                        ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.arc(cx, cy, coreRadius * 0.65, 0, Math.PI * 2);
+                        ctx.stroke();
+
+                        // Floating panels
+                        drawTelemetryLogs(p, cx, cy);
+                        drawAnalyticsCharts(p, cx, cy);
+                        drawStatusBadges(p, cx, cy, coreRadius);
+                    }
+
+                    ctx.restore();
+                }
+
+                function drawTelemetryLogs(p, cx, cy) {
+                    const opacity = Math.min(1, (p - 0.2) * 1.5);
+                    if (opacity <= 0) return;
+
+                    ctx.save();
+                    ctx.globalAlpha = opacity;
+                    
+                    const logX = Math.max(24, Math.floor(cx - 480));
+                    const logY = Math.floor(cy - 120);
+                    const logW = 260;
+                    const logH = 240;
+
+                    ctx.fillStyle = 'rgba(8, 11, 17, 0.75)';
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.roundRect(logX, logY, logW, logH, 8);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
+                    ctx.fillRect(logX, logY, logW, 26);
+                    
+                    ctx.fillStyle = '#94A3B8';
+                    ctx.font = 'bold 8px monospace';
+                    ctx.textAlign = 'left';
+                    ctx.fillText('SYSTEM AGENT TELEMETRY FEED', logX + 12, logY + 16);
+
+                    // Green live indicator
+                    ctx.fillStyle = '#00FF9D';
+                    ctx.beginPath();
+                    ctx.arc(logX + logW - 20, logY + 13, 3, 0, Math.PI*2);
+                    ctx.fill();
+
+                    // Render active logs
+                    ctx.font = '7.5px monospace';
+                    const maxLogsOnScreen = 14;
+                    const lineSpacing = 14;
+
+                    for (let i = 0; i < activeLogs.length; i++) {
+                        const log = activeLogs[i];
+                        const logYPos = Math.floor(logY + 45 + i * lineSpacing);
+
+                        if (log.text.startsWith('[SYS]')) {
+                            ctx.fillStyle = '#94A3B8';
+                        } else if (log.text.startsWith('[API]')) {
+                            ctx.fillStyle = '#00D2FF';
+                        } else if (log.text.startsWith('[AGENT]')) {
+                            ctx.fillStyle = '#FFFFFF';
+                        } else if (log.text.startsWith('[VECTOR]')) {
+                            ctx.fillStyle = '#FFA800';
+                        } else if (log.text.startsWith('[DB]')) {
+                            ctx.fillStyle = '#00FF9D';
+                        }
+
+                        const logAge = activeLogs.length - i;
+                        const lineOpacity = Math.max(0.15, 1 - (logAge / maxLogsOnScreen));
+                        ctx.globalAlpha = opacity * lineOpacity;
+
+                        ctx.fillText(log.text, logX + 12, logYPos);
+                    }
+
+                    ctx.restore();
+                }
+
+                function drawAnalyticsCharts(p, cx, cy) {
+                    const opacity = Math.min(1, (p - 0.2) * 1.5);
+                    if (opacity <= 0) return;
+
+                    ctx.save();
+                    ctx.globalAlpha = opacity;
+
+                    const chartX = Math.min(width - 284, Math.floor(cx + 220));
+                    const chartY = Math.floor(cy - 120);
+                    const chartW = 260;
+                    const chartH = 240;
+
+                    ctx.fillStyle = 'rgba(8, 11, 17, 0.75)';
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.roundRect(chartX, chartY, chartW, chartH, 8);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
+                    ctx.fillRect(chartX, chartY, chartW, 26);
+
+                    ctx.fillStyle = '#94A3B8';
+                    ctx.font = 'bold 8px monospace';
+                    ctx.textAlign = 'left';
+                    ctx.fillText('LLM RESPONSE LATENCY HISTORY', chartX + 12, chartY + 16);
+
+                    ctx.fillStyle = '#00D2FF';
+                    ctx.textAlign = 'right';
+                    ctx.fillText('AVG: 38ms', chartX + chartW - 12, chartY + 16);
+
+                    // Grid lines
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.02)';
+                    ctx.lineWidth = 1;
+                    const chartGridLines = 5;
+                    const graphH = 90;
+                    const graphY = Math.floor(chartY + 50);
+
+                    ctx.beginPath();
+                    for (let i = 0; i <= chartGridLines; i++) {
+                        const gy = Math.floor(graphY + i * (graphH / chartGridLines));
+                        ctx.moveTo(chartX + 12, gy);
+                        ctx.lineTo(chartX + chartW - 12, gy);
+                    }
+                    ctx.stroke();
+
+                    // Latency graph line
+                    ctx.strokeStyle = '#00D2FF';
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+
+                    const step = (chartW - 24) / (telemetryPoints.length - 1);
+                    for (let i = 0; i < telemetryPoints.length; i++) {
+                        const val = telemetryPoints[i];
+                        const gy = Math.floor(graphY + graphH - ((val - 30) / 50) * graphH);
+                        const gx = Math.floor(chartX + 12 + i * step);
+
+                        if (i === 0) {
+                            ctx.moveTo(gx, gy);
+                        } else {
+                            ctx.lineTo(gx, gy);
+                        }
+                    }
+                    ctx.stroke();
+
+                    // Fill under line
+                    ctx.beginPath();
+                    ctx.moveTo(chartX + 12, graphY + graphH);
+                    for (let i = 0; i < telemetryPoints.length; i++) {
+                        const val = telemetryPoints[i];
+                        const gy = Math.floor(graphY + graphH - ((val - 30) / 50) * graphH);
+                        const gx = Math.floor(chartX + 12 + i * step);
+                        ctx.lineTo(gx, gy);
+                    }
+                    ctx.lineTo(chartX + chartW - 12, graphY + graphH);
+                    ctx.closePath();
+                    
+                    const fillGrad = ctx.createLinearGradient(chartX, graphY, chartX, graphY + graphH);
+                    fillGrad.addColorStop(0, 'rgba(0, 210, 255, 0.1)');
+                    fillGrad.addColorStop(1, 'transparent');
+                    ctx.fillStyle = fillGrad;
+                    ctx.fill();
+
+                    const statsY = Math.floor(chartY + 160);
+
+                    ctx.fillStyle = '#E2E8F0';
+                    ctx.font = '7.5px monospace';
+                    ctx.textAlign = 'left';
+                    ctx.fillText('CPU LOAD', chartX + 12, statsY);
+                    
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+                    ctx.fillRect(chartX + 12, statsY + 6, chartW - 24, 6);
+                    
+                    ctx.fillStyle = '#00FF9D';
+                    const cpuW = (chartW - 24) * 0.12;
+                    ctx.fillRect(chartX + 12, statsY + 6, cpuW, 6);
+
+                    ctx.fillStyle = '#E2E8F0';
+                    ctx.fillText('NODE MEMORY LOAD (1.2GB / 8GB)', chartX + 12, statsY + 28);
+                    
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+                    ctx.fillRect(chartX + 12, statsY + 34, chartW - 24, 6);
+
+                    ctx.fillStyle = '#FFA800';
+                    const memW = (chartW - 24) * 0.22;
+                    ctx.fillRect(chartX + 12, statsY + 34, memW, 6);
+
+                    ctx.restore();
+                }
+
+                function drawStatusBadges(p, cx, cy, coreRadius) {
+                    ctx.save();
+                    ctx.globalAlpha = Math.min(1, (p - 0.2) * 1.5);
+                    ctx.font = 'bold 8.5px monospace';
+                    
+                    const bx1 = Math.floor(cx - 180);
+                    const bx2 = Math.floor(cx + 80);
+                    const by = Math.floor(cy - 200);
+                    
+                    ctx.fillStyle = 'rgba(8, 11, 17, 0.8)';
+                    ctx.strokeStyle = 'rgba(0, 255, 157, 0.3)';
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.roundRect(bx1, by, 100, 24, 4);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('SUCC: 99.98%', bx1 + 50, by + 15);
+
+                    ctx.beginPath();
+                    ctx.roundRect(bx2, by, 100, 24, 4);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillText('UPTIME: 100%', bx2 + 50, by + 15);
+                    ctx.restore();
+                }
+
+                function lerp(start, end, amt) {
+                    return (1 - amt) * start + amt * end;
+                }
+
+                function renderCanvas(p) {
+                    ticks++;
+                    const time = ticks * 0.01;
+                    const cx = width / 2;
+                    const cy = height / 2;
+
+                    ctx.clearRect(0, 0, width, height);
+
+                    drawBackgroundGrid(p, time);
+                    drawParticles();
+
+                    if (p < 0.2) {
+                        const localP = p / 0.2;
+                        drawStartupIdeaChaos(localP, time, cx, cy);
+                    } else if (p < 0.4) {
+                        const localP = (p - 0.2) / 0.2;
+                        drawArchitecturePlanning(localP, time, cx, cy);
+                    } else if (p < 0.6) {
+                        const localP = (p - 0.4) / 0.2;
+                        drawBackendAssembly(localP, time, cx, cy);
+                    } else if (p < 0.8) {
+                        const localP = (p - 0.6) / 0.2;
+                        drawCloudInfrastructure(localP, time, cx, cy);
+                    } else {
+                        const localP = (p - 0.8) / 0.2;
+                        drawProductionConvergence(localP, time, cx, cy);
+                    }
+
+                    logTimer++;
+                    if (logTimer > 50 + Math.random() * 40) {
+                        logTimer = 0;
+                        const randLog = logMessages[Math.floor(Math.random() * logMessages.length)];
+                        activeLogs.push({ text: randLog, time: ticks });
+                        if (activeLogs.length > 14) {
+                            activeLogs.shift();
+                        }
+                    }
+
+                    if (ticks % 30 === 0) {
+                        telemetryPoints.push(Math.random() * 30 + 35);
+                        telemetryPoints.shift();
+                    }
+                }
+
+                function animateLoop() {
+                    smoothProgress += (scrollProgress - smoothProgress) * 0.1;
+                    if (Math.abs(scrollProgress - smoothProgress) < 0.0002) {
+                        smoothProgress = scrollProgress;
+                    }
+
+                    renderCanvas(smoothProgress);
+
+                    if (heroTextContent) {
+                        let textOpacity = 1;
+                        let textTranslateY = 0;
+
+                        if (smoothProgress > 0.3) {
+                            const textProgress = Math.min(1, (smoothProgress - 0.3) / 0.3);
+                            textOpacity = 1 - textProgress;
+                            textTranslateY = -80 * textProgress;
+                        }
+
+                        heroTextContent.style.opacity = textOpacity;
+                        heroTextContent.style.transform = `translateY(${textTranslateY}px)`;
+                        
+                        if (textOpacity <= 0.05) {
+                            heroTextContent.style.pointerEvents = 'none';
+                        } else {
+                            heroTextContent.style.pointerEvents = 'auto';
+                        }
+                    }
+
+                    if (scrollIndicator) {
+                        if (smoothProgress > 0.15) {
+                            scrollIndicator.style.opacity = 0;
+                            scrollIndicator.style.transform = 'translate(-50%, 20px)';
+                        } else {
+                            scrollIndicator.style.opacity = 1 - (smoothProgress / 0.15);
+                            scrollIndicator.style.transform = `translate(-50%, ${20 * (smoothProgress / 0.15)}px)`;
+                        }
+                    }
+
+                    requestAnimationFrame(animateLoop);
+                }
+
+                requestAnimationFrame(animateLoop);
+            })();
+
+            // 1. Mouse Aura Cursor Tracking
+            const glow = document.getElementById('cursor-glow');
+            document.addEventListener('mousemove', (e) => {
+                glow.style.left = e.clientX + 'px';
+                glow.style.top = e.clientY + 'px';
+            });
+            
+            // 2. Navigation scroll header background toggle
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 40) {
+                    header.classList.add('header-scrolled');
+                } else {
+                    header.classList.remove('header-scrolled');
+                }
+            });
+
+            // 3. Current footer year
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // 4. Mobile Menu Navigation
+            const mobileToggle = document.getElementById('mobile-toggle');
+            const mobileDrawer = document.getElementById('mobile-nav-drawer');
+            const mobileDrawerClose = document.getElementById('mobile-drawer-close');
+            
+            mobileToggle.addEventListener('click', () => {
+                mobileDrawer.classList.add('open');
+            });
+            
+            mobileDrawerClose.addEventListener('click', () => {
+                mobileDrawer.classList.remove('open');
+            });
+            
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileDrawer.classList.remove('open');
+                });
+            });
+
+            // 5. Scroll Fade-in Intersection Observer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.08 });
+            
+            document.querySelectorAll('.fade-in-section').forEach(section => {
+                observer.observe(section);
+            });
+
+            // 6. Slide-out Booking Drawer Flow Control
+            const bookingDrawer = document.getElementById('booking-drawer');
+            const triggers = document.querySelectorAll('.btn-book-trigger');
+            const closeTriggers = document.querySelectorAll('.btn-close-booking, .btn-close-booking *');
+            
+            let currentStep = 1;
+            let selectedService = '';
+            let selectedDate = null;
+            let selectedTime = '';
+            
+            const openBooking = () => {
+                bookingDrawer.classList.add('open');
+                bookingDrawer.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+                resetBookingFlow();
+            };
+            
+            const closeBooking = () => {
+                bookingDrawer.classList.remove('open');
+                bookingDrawer.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+            };
+            
+            triggers.forEach(t => t.addEventListener('click', openBooking));
+            
+            // Allow close clicking on either overlay background or X
+            bookingDrawer.addEventListener('click', (e) => {
+                if (e.target === bookingDrawer) {
+                    closeBooking();
+                }
+            });
+            closeTriggers.forEach(c => c.addEventListener('click', closeBooking));
+            
+            const step1 = document.getElementById('step-1');
+            const step2 = document.getElementById('step-2');
+            const step3 = document.getElementById('step-3');
+            const successState = document.getElementById('step-success');
+            
+            const btnBack = document.getElementById('btn-back');
+            const btnNext = document.getElementById('btn-next');
+            const footerActions = document.getElementById('drawer-footer-actions');
+            const progressFill = document.getElementById('progress-indicator');
+            
+            const updateUI = () => {
+                step1.classList.toggle('active', currentStep === 1);
+                step2.classList.toggle('active', currentStep === 2);
+                step3.classList.toggle('active', currentStep === 3);
+                successState.classList.toggle('active', currentStep === 4);
+                
+                if (currentStep === 4) {
+                    footerActions.style.display = 'none';
+                    progressFill.style.width = '100%';
+                } else {
+                    footerActions.style.display = 'flex';
+                    progressFill.style.width = `${(currentStep - 1) * 33.33 + 33.33}%`;
+                }
+                
+                btnBack.style.visibility = currentStep > 1 ? 'visible' : 'hidden';
+                
+                if (currentStep === 1) {
+                    btnNext.textContent = 'Next';
+                    btnNext.disabled = !selectedService;
+                } else if (currentStep === 2) {
+                    btnNext.textContent = 'Next';
+                    btnNext.disabled = !selectedDate || !selectedTime;
+                } else if (currentStep === 3) {
+                    btnNext.textContent = 'Submit Booking';
+                    btnNext.disabled = !validateStep3();
+                }
+            };
+            
+            const resetBookingFlow = () => {
+                currentStep = 1;
+                selectedService = '';
+                selectedDate = null;
+                selectedTime = '';
+                
+                document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+                document.getElementById('step-3').reset();
+                
+                buildCalendar();
+                updateUI();
+            };
+            
+            btnBack.addEventListener('click', () => {
+                if (currentStep > 1) {
+                    currentStep--;
+                    updateUI();
+                }
+            });
+            
+            btnNext.addEventListener('click', () => {
+                if (currentStep === 3) {
+                    submitBooking();
+                } else if (currentStep < 3) {
+                    currentStep++;
+                    updateUI();
+                }
+            });
+            
+            // Select Service option
+            document.querySelectorAll('.option-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+                    card.classList.add('selected');
+                    selectedService = card.getAttribute('data-value');
+                    btnNext.disabled = false;
+                });
+            });
+            
+            // Calendar Population
+            const datesGrid = document.getElementById('calendar-dates-grid');
+            const slotsContainer = document.getElementById('slots-container');
+            
+            const buildCalendar = () => {
+                datesGrid.innerHTML = '';
+                slotsContainer.innerHTML = '';
+                
+                const today = new Date();
+                const year = today.getFullYear();
+                const month = today.getMonth();
+                
+                document.getElementById('calendar-month').textContent = today.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+                
+                const firstDayIndex = new Date(year, month, 1).getDay();
+                const totalDays = new Date(year, month + 1, 0).getDate();
+                
+                // blanks
+                for (let i = 0; i < firstDayIndex; i++) {
+                    const blank = document.createElement('div');
+                    blank.className = 'calendar-date disabled';
+                    datesGrid.appendChild(blank);
+                }
+                
+                // dates
+                for (let d = 1; d <= totalDays; d++) {
+                    const dateBtn = document.createElement('button');
+                    dateBtn.type = 'button';
+                    dateBtn.className = 'calendar-date';
+                    dateBtn.textContent = d;
+                    
+                    const cellDate = new Date(year, month, d);
+                    const isPast = cellDate < today && cellDate.toDateString() !== today.toDateString();
+                    const isWeekend = cellDate.getDay() === 0 || cellDate.getDay() === 6;
+                    
+                    if (isPast || isWeekend) {
+                        dateBtn.classList.add('disabled');
+                        dateBtn.setAttribute('tabindex', '-1');
+                    } else {
+                        dateBtn.addEventListener('click', () => {
+                            document.querySelectorAll('.calendar-date').forEach(btn => btn.classList.remove('selected'));
+                            dateBtn.classList.add('selected');
+                            selectedDate = d;
+                            selectedTime = '';
+                            buildTimeSlots(cellDate);
+                            updateUI();
+                        });
+                    }
+                    
+                    datesGrid.appendChild(dateBtn);
+                }
+            };
+            
+            const buildTimeSlots = (date) => {
+                slotsContainer.innerHTML = '';
+                const slots = ['09:00 AM', '11:00 AM', '02:00 PM', '04:00 PM'];
+                
+                slots.forEach(time => {
+                    const slotBtn = document.createElement('button');
+                    slotBtn.type = 'button';
+                    slotBtn.className = 'time-slot';
+                    slotBtn.textContent = time;
+                    
+                    slotBtn.addEventListener('click', () => {
+                        document.querySelectorAll('.time-slot').forEach(slot => slot.classList.remove('selected'));
+                        slotBtn.classList.add('selected');
+                        selectedTime = time;
+                        updateUI();
+                    });
+                    
+                    slotsContainer.appendChild(slotBtn);
+                });
+            };
+            
+            // Form validation & submission
+            const nameInput = document.getElementById('client-name');
+            const emailInput = document.getElementById('client-email');
+            const countryCodeInput = document.getElementById('client-country-code');
+            const phoneInput = document.getElementById('client-phone');
+            const descInput = document.getElementById('project-desc');
+            
+            const validateStep3 = () => {
+                return nameInput.value.trim() !== '' && 
+                       emailInput.value.trim() !== '' && 
+                       emailInput.validity.valid && 
+                       phoneInput.value.trim() !== '' && 
+                       descInput.value.trim() !== '';
+            };
+            
+            const checkFormValidity = () => {
+                if (currentStep === 3) {
+                    btnNext.disabled = !validateStep3();
+                }
+            };
+            
+            nameInput.addEventListener('input', checkFormValidity);
+            emailInput.addEventListener('input', checkFormValidity);
+            phoneInput.addEventListener('input', checkFormValidity);
+            descInput.addEventListener('input', checkFormValidity);
+            
+            const submitBooking = () => {
+                const leadData = {
+                    service: selectedService,
+                    date: `${selectedDate} ${document.getElementById('calendar-month').textContent}`,
+                    time: selectedTime,
+                    name: nameInput.value.trim(),
+                    email: emailInput.value.trim(),
+                    phone: `${countryCodeInput.value} ${phoneInput.value.trim()}`,
+                    description: descInput.value.trim(),
+                    timestamp: new Date().toISOString()
+                };
+                
+                const existingLeads = JSON.parse(localStorage.getItem('discovery_leads') || '[]');
+                existingLeads.push(leadData);
+                localStorage.setItem('discovery_leads', JSON.stringify(existingLeads));
+
+                // Submit lead to Google Sheets via SheetDB API
+                const spreadsheetWebhookUrl = "https://sheetdb.io/api/v1/gpk2rmt3z4vu5"; 
+                if (spreadsheetWebhookUrl) {
+                    fetch(spreadsheetWebhookUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Accept': 'application/json',
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            data: [leadData]
+                        })
+                    })
+                    .then(res => res.json())
+                    .then(data => console.log('Lead successfully synced to spreadsheet:', data))
+                    .catch(err => console.error('Failed to sync lead to spreadsheet:', err));
+                }
+                
+                document.getElementById('success-confirmation-text').textContent = `Hi ${leadData.name}, I've received your request to discuss an ${leadData.service.toUpperCase()} project. I'll send a calendar invite and video link for our call on ${leadData.date} at ${leadData.time} shortly.`;
+                
+                currentStep = 4;
+                updateUI();
+            };
+
+            // 7. AI Feasibility & Roadmap Generator Logic
+            const btnGenerate = document.getElementById('btn-generate-roadmap');
+            const outputPlaceholder = document.getElementById('output-placeholder');
+            const outputContent = document.getElementById('output-content');
+            const outputStack = document.getElementById('output-recommended-stack');
+            const stepsList = document.getElementById('roadmap-steps-list');
+
+            const roadmapData = {
+                saas: {
+                    agents: {
+                        stack: "FastAPI + Celery + OpenAI Assistants + React",
+                        steps: [
+                            { title: "Task Audit & Flow Mapping", desc: "Identify operational bottlenecks and construct LangGraph state machine diagrams." },
+                            { title: "Agent Integration & Tool Binding", desc: "Develop custom tool actions to connect OpenAI models to your APIs, CRM, and databases." },
+                            { title: "Production Deployment", desc: "Launch on AWS ECS / GCP Cloud Run with Redis backend queue and detailed LLM telemetry logging." }
+                        ]
+                    },
+                    mvp: {
+                        stack: "React / Next.js + Django / FastAPI + PostgreSQL",
+                        steps: [
+                            { title: "Interactive Mockups & Data Schema", desc: "Define user flows, core relational database schemas, and clean FastAPI route endpoints." },
+                            { title: "Frontend Assembly & API Integration", desc: "Build responsive pages, wire up secure JWT auth, and connect to payment gateways." },
+                            { title: "Staging Audit & Cloud Push", desc: "Deploy static pages to Vercel and backend APIs to Docker containers on AWS, ready for launch." }
+                        ]
+                    },
+                    scale: {
+                        stack: "Kubernetes + PostgreSQL (Aurora) + Redis Cache + Terraform",
+                        steps: [
+                            { title: "Load Profiling & DB Optimization", desc: "Conduct database query analysis, add secondary read replicas, and set up Redis query caching." },
+                            { title: "CI/CD Pipeline & Orchestration", desc: "Dockerize microservices and build continuous integration loops utilizing Github Actions." },
+                            { title: "Zero-Downtime Deployment", desc: "Configure horizontal pod autoscaling and rollout secure configurations via Terraform." }
+                        ]
+                    },
+                    chat: {
+                        stack: "FastAPI + LangChain / LlamaIndex + Qdrant Vector DB + Next.js",
+                        steps: [
+                            { title: "Data Ingestion & Chunking strategy", desc: "Write pipelines to index PDFs, docs, and structured data with optimal semantic overlap." },
+                            { title: "RAG Pipeline Tuning", desc: "Integrate vector search rerankers and hybrid keyword queries to minimize hallucination rates." },
+                            { title: "Chat UI Embed", desc: "Deliver a fluid stream-rendered chat drawer widget that drops straight into your existing app." }
+                        ]
+                    }
+                },
+                edtech: {
+                    agents: {
+                        stack: "FastAPI + LangGraph + MongoDB + React",
+                        steps: [
+                            { title: "Curriculum Data Model", desc: "Define skill graphs and personalized learning recommendation parameters." },
+                            { title: "Agentic Tutor Development", desc: "Implement custom prompt loops with LangGraph to adjust difficulty dynamically based on student metrics." },
+                            { title: "Scale Deployment", desc: "Optimize websocket streaming connections to ensure fast, real-time responses to students." }
+                        ]
+                    },
+                    mvp: {
+                        stack: "Next.js + FastAPI + PostgreSQL + Stripe",
+                        steps: [
+                            { title: "Course Engine & Video Hosting", desc: "Configure scalable media storage alongside progress tracking API databases." },
+                            { title: "Multi-Role UI Integration", desc: "Build tailored portal dashboards for administrators, teachers, and students." },
+                            { title: "Billing & Launch", desc: "Hook up Stripe Subscription engines and deploy containerized services on Render/AWS." }
+                        ]
+                    },
+                    scale: {
+                        stack: "FastAPI + AWS ElastiCache + PostgreSQL (Aurora) + Terraform",
+                        steps: [
+                            { title: "Websocket & Session Optimization", desc: "Implement Redis state queues to handle concurrent classroom websocket traffic." },
+                            { title: "Caching & DB Optimization", desc: "Add read replicas for high-traffic student query routes." },
+                            { title: "Load Test Auditing", desc: "Profile server throughput under heavy traffic spikes using Locust script simulations." }
+                        ]
+                    },
+                    chat: {
+                        stack: "FastAPI + Pinecone + Claude API + React",
+                        steps: [
+                            { title: "Textbook Parsing & Chunking", desc: "Index educational materials, curricula, and guidelines into vector databases." },
+                            { title: "Guardrail Systems", desc: "Integrate NeMo Guardrails to keep responses educational, safe, and age-appropriate." },
+                            { title: "Interactive Canvas UI", desc: "Construct a side-by-side split viewport layout for textbook reading and tutor Q&A." }
+                        ]
+                    }
+                },
+                startup: {
+                    agents: {
+                        stack: "FastAPI + Celery + OpenAI API + React",
+                        steps: [
+                            { title: "Workflow Feasibility Analysis", desc: "Identify 1-2 core automation use cases that yield immediate operational value." },
+                            { title: "Rapid Agent Prototype", desc: "Whip up an interactive proof-of-concept using FastAPI and OpenAI within 7 days." },
+                            { title: "Launch & Validate", desc: "Deploy to a minimal serverless host and gather immediate feedback from initial testers." }
+                        ]
+                    },
+                    mvp: {
+                        stack: "React + FastAPI + SQLite / PostgreSQL (Supabase)",
+                        steps: [
+                            { title: "Design Core Flow", desc: "Cut down features to a lean, single-focus value proposition for faster feedback." },
+                            { title: "Build and Integrate Stack", desc: "Wire up basic DB connections and UI layouts to validate core business processes." },
+                            { title: "Vercel / Supabase Launch", desc: "Deploy with one click to highly cost-efficient serverless hosting platforms." }
+                        ]
+                    },
+                    scale: {
+                        stack: "FastAPI + PostgreSQL + Docker + AWS ECS",
+                        steps: [
+                            { title: "Transition to Production DB", desc: "Migrate database structures to managed, automated backup databases." },
+                            { title: "Containerization", desc: "Dockerize all components to enable seamless migrations to standard cloud providers." },
+                            { title: "Infrastructure Scripting", desc: "Write basic Terraform scripts to easily duplicate server environments." }
+                        ]
+                    },
+                    chat: {
+                        stack: "FastAPI + LlamaIndex + Supabase pgvector + React",
+                        steps: [
+                            { title: "Document Indexing", desc: "Implement simple document indexing routines utilizing affordable OpenAI embeddings." },
+                            { title: "Simple QA Endpoint", desc: "Construct standard API response endpoints with robust context retrieval." },
+                            { title: "Drop-in Web Widget", desc: "Bundle into a lightweight iframe widget for instant deployment on any landing page." }
+                        ]
+                    }
+                },
+                enterprise: {
+                    agents: {
+                        stack: "LangGraph + FastAPI + Redis Queue + AWS (EKS)",
+                        steps: [
+                            { title: "Security & Governance Review", desc: "Draft IAM permission scopes, data isolation criteria, and compliance guardrails." },
+                            { title: "Stateful Graph Logic", desc: "Build LangGraph structures with human-in-the-loop validation checkpoints." },
+                            { title: "Monitoring & Tracing", desc: "Integrate LangSmith or Arize Phoenix to trace agent calls and monitor prompt token costs." }
+                        ]
+                    },
+                    mvp: {
+                        stack: "Next.js + FastAPI / Django + PostgreSQL + SSO Auth",
+                        steps: [
+                            { title: "SSO / SAML Security Integration", desc: "Configure enterprise identity provider hookups (Okta, Azure AD)." },
+                            { title: "Modular Architecture Setup", desc: "Draft microservices frameworks using clean, scalable domain-driven designs." },
+                            { title: "Audit Ready Staging", desc: "Deploy to isolated AWS VPC clusters with security group validation policies." }
+                        ]
+                    },
+                    scale: {
+                        stack: "Kubernetes (EKS) + PostgreSQL + Redis Cluster + Terraform",
+                        steps: [
+                            { title: "Multi-region Failover setup", desc: "Define replication routines and active-active database clusters." },
+                            { title: "Kubernetes Orchestration", desc: "Implement autoscaling configurations to manage volatile transaction spikes." },
+                            { title: "Strict Compliance Auditing", desc: "Integrate runtime health checks, security scans, and detailed compliance logs." }
+                        ]
+                    },
+                    chat: {
+                        stack: "FastAPI + Qdrant Enterprise + Claude API + Azure AI Search",
+                        steps: [
+                            { title: "Intranet Data Ingestion", desc: "Create ingestion pipelines to crawl and index enterprise SharePoint and internal portals." },
+                            { title: "Hybrid Search & Access Controls", desc: "Configure metadata filters to enforce existing user permission policies during search." },
+                            { title: "Launch & LLM Cost Analytics", desc: "Deploy behind enterprise API gateways with token consumption analytics." }
+                        ]
+                    }
+                }
+            };
+
+            btnGenerate.addEventListener('click', () => {
+                const business = document.getElementById('widget-business').value;
+                const goal = document.getElementById('widget-goal').value;
+                
+                const config = (roadmapData[business] && roadmapData[business][goal]) || roadmapData['startup']['mvp'];
+                
+                outputStack.textContent = config.stack;
+                
+                stepsList.innerHTML = '';
+                config.steps.forEach((step, index) => {
+                    const stepEl = document.createElement('div');
+                    stepEl.className = 'roadmap-step';
+                    stepEl.innerHTML = `
+                        <div class="roadmap-step-num">${index + 1}</div>
+                        <div class="roadmap-step-text">
+                            <span class="roadmap-step-title">${step.title}</span>
+                            <span class="roadmap-step-desc">${step.desc}</span>
+                        </div>
+                    `;
+                    stepsList.appendChild(stepEl);
+                });
+
+                outputPlaceholder.style.display = 'none';
+                outputContent.style.display = 'flex';
+            });
+        });
+    </script>
+</body>
+</html>
