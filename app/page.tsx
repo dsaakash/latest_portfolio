@@ -1,79 +1,39 @@
 "use client"
 
-import { useState, useEffect, useRef } from "react"
-import Navigation from "@/components/navigation"
-import HeroSection from "@/components/hero-section"
-import PosterSection from "@/components/poster-section"
-import AboutSection from "@/components/about-section"
-import ProjectsShowcase from "@/components/projects-showcase"
-import FeasibilityWidget from "@/components/feasibility-widget"
-import TestimonialsSection from "@/components/testimonials-section"
-import Footer from "@/components/footer"
+import React, { useState } from "react"
+import SiteHeader from "@/components/site-header"
+import SiteFooter from "@/components/site-footer"
 import BookingDrawer from "@/components/booking-drawer"
+import DigitalStudio from "@/components/studio/digital-studio"
+import TraditionalPortfolio from "@/components/studio/traditional-portfolio"
 
-export default function Home() {
+export default function HomePage() {
+  const [mode, setMode] = useState<"studio" | "traditional">("studio")
   const [isBookingOpen, setIsBookingOpen] = useState(false)
-  const cursorGlowRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    // 1. Mouse Aura Cursor Tracking
-    const handleMouseMove = (e: MouseEvent) => {
-      const glow = cursorGlowRef.current
-      if (glow) {
-        glow.style.left = e.clientX + "px"
-        glow.style.top = e.clientY + "px"
-      }
-    }
-
-    document.addEventListener("mousemove", handleMouseMove)
-
-    // 2. Scroll Fade-in Intersection Observer
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible")
-          }
-        })
-      },
-      { threshold: 0.08 }
-    )
-
-    document.querySelectorAll(".fade-in-section").forEach((section) => {
-      observer.observe(section)
-    })
-
-    return () => {
-      document.removeEventListener("mousemove", handleMouseMove)
-      observer.disconnect()
-    }
-  }, [])
-
-  const openBooking = () => {
-    setIsBookingOpen(true)
-    document.body.style.overflow = "hidden"
-  }
-
-  const closeBooking = () => {
-    setIsBookingOpen(false)
-    document.body.style.overflow = ""
-  }
+  const openBooking = () => setIsBookingOpen(true)
+  const closeBooking = () => setIsBookingOpen(false)
 
   return (
-    <main className="min-h-screen bg-[#030508] relative">
-      {/* Mouse Tracking Aura */}
-      <div ref={cursorGlowRef} className="cursor-light" id="cursor-glow" aria-hidden="true"></div>
+    <div className="flex min-h-screen flex-col bg-[#0F172A]">
+      <SiteHeader onBookClick={openBooking} studioMode={mode} onToggleMode={setMode} />
 
-      <Navigation onBookClick={openBooking} />
-      <HeroSection onBookClick={openBooking} />
-      <PosterSection />
-      <AboutSection />
-      <ProjectsShowcase onBookClick={openBooking} />
-      <FeasibilityWidget onBookClick={openBooking} />
-      <TestimonialsSection />
-      <Footer onBookClick={openBooking} />
+      <main className="flex-1">
+        {mode === "studio" ? (
+          <DigitalStudio
+            onBookClick={openBooking}
+            onSwitchToTraditional={() => setMode("traditional")}
+          />
+        ) : (
+          <TraditionalPortfolio
+            onBookClick={openBooking}
+            onSwitchToStudio={() => setMode("studio")}
+          />
+        )}
+      </main>
 
+      <SiteFooter onBookClick={openBooking} />
       <BookingDrawer isOpen={isBookingOpen} onClose={closeBooking} />
-    </main>
+    </div>
   )
 }
